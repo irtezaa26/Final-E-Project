@@ -1,0 +1,2037 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Checkout | Accessories</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- EMAILJS LIBRARY: LOAD ONLY ONCE -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+<style>
+
+/* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+    --navy: #172B3A;
+    --deep: #0C1720;
+    --slate: #121D27;
+    --gold: #D6B77A;
+    --ice: #A8D5E5;
+    --white: #F4F5F2;
+    --grey: #AAB4BE;
+    --border: rgba(214,183,122,.17);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(18,29,39,.95);
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--ice);
+}
+
+.back-link {
+    color: var(--grey);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px,5vw,55px);
+    font-weight: 500;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: var(--grey);
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 0 auto 50px;
+    padding: 0 15px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--grey);
+    font-size: 11px;
+}
+
+.step-number {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: var(--grey);
+    border: 1px solid var(--border);
+}
+
+.step.active {
+    color: var(--gold);
+}
+
+.step.active .step-number {
+    background: var(--gold);
+    color: var(--deep);
+}
+
+.step-line {
+    width: 45px;
+    height: 1px;
+    background: var(--border);
+}
+
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.checkout-container {
+    max-width: 1180px;
+    margin: auto;
+    padding: 0 25px 80px;
+    display: grid;
+    grid-template-columns: 1.35fr .85fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--slate);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 32px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.panel-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.panel-heading span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.form-section {
+    margin-bottom: 32px;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.section-label .number {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: rgba(214,183,122,.12);
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.section-label h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    color: var(--grey);
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px 15px;
+    background: var(--navy);
+    color: var(--white);
+    border: 1px solid rgba(168,213,229,.14);
+    border-radius: 6px;
+    outline: none;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #788795;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(214,183,122,.08);
+}
+
+.form-group textarea {
+    height: 95px;
+    resize: vertical;
+}
+
+.form-group select option {
+    background: var(--navy);
+}
+
+
+/* =========================
+   PAYMENT
+========================= */
+
+.payment-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    background: var(--navy);
+    border: 1px solid rgba(168,213,229,.13);
+    border-radius: 7px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.payment-card:hover {
+    border-color: var(--gold);
+}
+
+.payment-card:has(input:checked) {
+    border-color: var(--gold);
+    background: rgba(214,183,122,.07);
+}
+
+.payment-card input {
+    accent-color: var(--gold);
+    width: 16px;
+    height: 16px;
+}
+
+.payment-icon {
+    font-size: 20px;
+}
+
+.payment-info {
+    flex: 1;
+}
+
+.payment-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.payment-info small {
+    color: var(--grey);
+    font-size: 10px;
+    display: block;
+    margin-top: 5px;
+}
+
+
+/* =========================
+   ORDER SUMMARY
+========================= */
+
+.summary-panel {
+    position: sticky;
+    top: 25px;
+}
+
+.summary-panel .panel-heading {
+    margin-bottom: 20px;
+}
+
+.item-list {
+    border-top: 1px solid var(--border);
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.item-info {
+    min-width: 0;
+}
+
+.item-info h4 {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.item-info p {
+    color: var(--grey);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.item-price {
+    color: var(--gold);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* =========================
+   SUMMARY DETAILS
+========================= */
+
+.summary-details {
+    padding-top: 20px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 17px;
+    color: var(--grey);
+    font-size: 12px;
+}
+
+.price-row strong {
+    color: var(--white);
+    font-weight: 500;
+}
+
+.total-row {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.total-row span {
+    color: var(--white);
+    font-size: 14px;
+}
+
+.total-row strong {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+
+/* =========================
+   SHIPPING NOTE
+========================= */
+
+.shipping-note {
+    background: rgba(168,213,229,.07);
+    border: 1px solid rgba(168,213,229,.15);
+    border-radius: 7px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.shipping-note span {
+    color: var(--ice);
+    font-size: 19px;
+}
+
+.shipping-note p {
+    color: var(--grey);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.place-order {
+    width: 100%;
+    padding: 17px;
+    background: var(--gold);
+    color: var(--deep);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 23px;
+}
+
+.place-order:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.place-order:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   SUCCESS
+========================= */
+
+.success {
+    display: none;
+    text-align: center;
+    padding: 30px 5px;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    background: rgba(214,183,122,.12);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.success h2 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.success p {
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.order-id {
+    margin-top: 18px;
+    color: var(--ice) !important;
+}
+
+.continue-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: var(--gold);
+    color: var(--deep);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--slate);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px;
+    color: var(--grey);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 850px) {
+
+    .checkout-container {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+    .summary-panel {
+        position: static;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    header {
+        height: 70px;
+        padding: 0 18px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .back-link {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 45px 15px 30px;
+    }
+
+    .progress {
+        gap: 7px;
+        margin-bottom: 35px;
+    }
+
+    .step {
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .step-line {
+        width: 15px;
+    }
+
+    .panel {
+        padding: 21px 17px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .checkout-container {
+        padding: 0 14px 50px;
+        gap: 18px;
+    }
+
+}
+
+
+/* =========================================
+   PREMIUM SCROLL ARROW
+========================================= */
+
+.scroll-arrow {
+    position: fixed;
+    right: 34px;
+    bottom: 34px;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(11,17,24,.78);
+    color: var(--gold);
+
+    border: 1px solid rgba(214,183,122,.65);
+    border-radius: 50%;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    font-size: 19px;
+    cursor: pointer;
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(12px);
+
+    box-shadow:
+        0 5px 22px rgba(0,0,0,.22),
+        inset 0 0 12px rgba(214,183,122,.035);
+
+    transition:
+        background .4s ease,
+        color .4s ease,
+        border-color .4s ease,
+        transform .4s ease,
+        box-shadow .4s ease,
+        opacity .4s ease,
+        visibility .4s ease;
+}
+
+.scroll-arrow::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+
+    border: 1px solid rgba(214,183,122,.16);
+    border-radius: 50%;
+
+    transition: all .4s ease;
+}
+
+.scroll-arrow.show-scroll-top,
+.scroll-arrow.show-scroll-down {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-arrow:hover {
+    background: var(--gold);
+    color: var(--deep);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.3),
+        0 0 22px rgba(214,183,122,.18);
+}
+
+.scroll-arrow:hover::before {
+    inset: -8px;
+    border-color: rgba(214,183,122,.35);
+}
+
+.scroll-arrow i {
+    display: block;
+    transition: transform .35s ease;
+}
+
+.scroll-arrow:hover i {
+    transform: translateY(2px);
+}
+
+.scroll-arrow:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+@media(max-width: 576px) {
+
+    .scroll-arrow {
+        width: 46px;
+        height: 46px;
+        right: 19px;
+        bottom: 20px;
+        font-size: 17px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    .scroll-arrow,
+    .scroll-arrow::before,
+    .scroll-arrow i {
+        transition: none;
+    }
+
+}
+
+
+/* =========================================
+   PREMIUM GOLD SCROLLBAR
+========================================= */
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--navy);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #E8D19B 0%,
+        #D6B77A 50%,
+        #A98A50 100%
+    );
+
+    border-radius: 20px;
+    border: 1px solid var(--navy);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #F0D69B;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <a href="accessories.html" class="logo">
+        ACCESSORIES<span>.</span>
+    </a>
+
+    <a href="accessories.html" class="back-link">
+        ← Continue Shopping
+    </a>
+
+</header>
+
+
+<!-- =========================================
+     PAGE HEADING
+========================================= -->
+
+<section class="hero">
+
+    <div class="eyebrow">THE FINAL STEP</div>
+
+    <h1>Complete Your <span>Order.</span></h1>
+
+    <p>Luxury is in the details. Complete your purchase below.</p>
+
+</section>
+
+
+<!-- =========================================
+     PROGRESS
+========================================= -->
+
+<div class="progress">
+
+    <div class="step">
+        <div class="step-number">✓</div>
+        <span>Shopping Bag</span>
+    </div>
+
+    <div class="step-line"></div>
+
+    <div class="step active">
+        <div class="step-number">2</div>
+        <span>Checkout</span>
+    </div>
+
+    <div class="step-line"></div>
+
+    <div class="step">
+        <div class="step-number">3</div>
+        <span>Confirmation</span>
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     CHECKOUT MAIN
+========================================= -->
+
+<main class="checkout-container">
+
+
+    <!-- =====================================
+         LEFT SIDE — CUSTOMER DETAILS
+    ====================================== -->
+
+    <section class="panel" id="customerPanel">
+
+        <div class="panel-heading">
+
+            <h2>Checkout Details</h2>
+
+            <span>01 / 02</span>
+
+        </div>
+
+
+        <form id="checkoutForm">
+
+
+            <!-- CUSTOMER INFORMATION -->
+
+            <div class="form-section">
+
+                <div class="section-label">
+
+                    <div class="number">01</div>
+
+                    <h3>Personal Information</h3>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="example@email.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="03XXXXXXXXX"
+                            pattern="[0-9+() -]{7,20}"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DELIVERY ADDRESS -->
+
+            <div class="form-section">
+
+                <div class="section-label">
+
+                    <div class="number">02</div>
+
+                    <h3>Delivery Address</h3>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="address">Complete Address</label>
+
+                    <textarea
+                        id="address"
+                        placeholder="House number, street, area..."
+                        autocomplete="street-address"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="city">City</label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder="Your city"
+                            autocomplete="address-level2"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="postal">Postal Code</label>
+
+                        <input
+                            type="text"
+                            id="postal"
+                            placeholder="Postal code"
+                            autocomplete="postal-code"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT METHOD -->
+
+            <div class="form-section">
+
+                <div class="section-label">
+
+                    <div class="number">03</div>
+
+                    <h3>Payment Method</h3>
+
+                </div>
+
+
+                <label class="payment-card">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="Cash on Delivery"
+                        required
+                    >
+
+                    <span class="payment-icon">📦</span>
+
+                    <span class="payment-info">
+
+                        <strong>Cash on Delivery</strong>
+
+                        <small>Pay when your order arrives.</small>
+
+                    </span>
+
+                </label>
+
+
+                <label class="payment-card">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="Online Payment Demo"
+                    >
+
+                    <span class="payment-icon">💳</span>
+
+                    <span class="payment-info">
+
+                        <strong>Online Payment</strong>
+
+                        <small>Demo option — payment gateway not connected.</small>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- PLACE ORDER BUTTON -->
+
+            <button type="submit" class="place-order">
+                PLACE ORDER →
+            </button>
+
+
+        </form>
+
+
+        <!-- =================================
+             SUCCESS MESSAGE
+        ================================== -->
+
+        <div class="success" id="success">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Order Confirmed!</h2>
+
+            <p>
+                Thank you for shopping with us.
+                Your order details have been submitted successfully.
+            </p>
+
+            <p class="order-id" id="orderID"></p>
+
+            <a href="accessories.html" class="continue-btn">
+                CONTINUE SHOPPING
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         RIGHT SIDE — ORDER SUMMARY
+    ====================================== -->
+
+    <aside class="panel summary-panel">
+
+        <div class="panel-heading">
+
+            <h2>Order Summary</h2>
+
+            <span id="itemCount">0 ITEMS</span>
+
+        </div>
+
+
+        <div class="item-list" id="orderItems">
+
+        </div>
+
+
+        <div class="summary-details">
+
+            <div class="price-row">
+
+                <span>Subtotal</span>
+
+                <strong id="subtotal">$0.00</strong>
+
+            </div>
+
+
+            <div class="price-row">
+
+                <span>Shipping</span>
+
+                <strong id="shipping">FREE</strong>
+
+            </div>
+
+
+            <div class="price-row total-row">
+
+                <span>Total Amount</span>
+
+                <strong id="total">$0.00</strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="shipping-note">
+
+            <span>✧</span>
+
+            <p>
+                Complimentary shipping on orders over $150.
+                A premium shopping experience, delivered to your door.
+            </p>
+
+        </div>
+
+    </aside>
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    ALPINE ASCENTS · DISCOVER. EXPLORE. EXPERIENCE.
+
+</footer>
+
+
+<!-- =========================================
+     FLOATING SCROLL ARROW
+========================================= -->
+
+<button
+    id="scrollArrow"
+    class="scroll-arrow"
+    type="button"
+    aria-label="Scroll to bottom"
+    title="Scroll to bottom"
+>
+
+    <i class="bi bi-arrow-down"></i>
+
+</button>
+
+
+<!-- =========================================
+     CHECKOUT + EMAILJS JAVASCRIPT
+========================================= -->
+
+<script>
+
+(function () {
+
+    "use strict";
+
+
+    /* =========================================
+       EMAILJS CONFIGURATION
+    ========================================= */
+
+    const PUBLIC_KEY = "RebW4zuMvyCwMRP5E";
+
+    const SERVICE_ID = "service_hb2r4h3";
+
+    const TEMPLATE_ID = "template_yt0gx12";
+
+
+    /* =========================================
+       CART AND SHIPPING SETTINGS
+    ========================================= */
+
+    const CART_KEY = "accessoryCart";
+
+    const FREE_SHIPPING_LIMIT = 150;
+
+    const SHIPPING_CHARGE = 10;
+
+
+    /* =========================================
+       HTML ELEMENTS
+    ========================================= */
+
+    const form = document.getElementById("checkoutForm");
+
+    const orderItems = document.getElementById("orderItems");
+
+    const itemCountElement = document.getElementById("itemCount");
+
+    const subtotalElement = document.getElementById("subtotal");
+
+    const shippingElement = document.getElementById("shipping");
+
+    const totalElement = document.getElementById("total");
+
+
+    let cart = [];
+
+
+    /* =========================================
+       CHECK REQUIRED ELEMENTS
+    ========================================= */
+
+    if (!form) {
+
+        console.error("Checkout form not found.");
+
+        return;
+
+    }
+
+
+    /* =========================================
+       INITIALIZE EMAILJS
+    ========================================= */
+
+    if (typeof emailjs === "undefined") {
+
+        console.error("EmailJS library is not loaded.");
+
+        alert(
+            "EmailJS could not load. Please check your internet connection."
+        );
+
+        return;
+
+    }
+
+
+    emailjs.init({
+
+        publicKey: PUBLIC_KEY
+
+    });
+
+
+    /* =========================================
+       LOAD CART FROM LOCAL STORAGE
+    ========================================= */
+
+    function loadCart() {
+
+        try {
+
+            const savedCart = localStorage.getItem(CART_KEY);
+
+            const parsedCart = JSON.parse(savedCart || "[]");
+
+            return Array.isArray(parsedCart)
+                ? parsedCart
+                : [];
+
+        } catch (error) {
+
+            console.error("Cart loading error:", error);
+
+            return [];
+
+        }
+
+    }
+
+
+    /* =========================================
+       GET PRODUCT DETAILS
+       ORIGINAL CART FIELDS:
+       n = Name
+       o = Options
+       p = Price
+       q = Quantity
+    ========================================= */
+
+    function getProduct(item) {
+
+        const name = String(
+            item.n ?? item.name ?? "Product"
+        );
+
+        const options = String(
+            item.o ?? ""
+        );
+
+        const rawPrice = Number(
+            item.p ?? item.price ?? 0
+        );
+
+        const rawQuantity = Number(
+            item.q ?? item.quantity ?? 1
+        );
+
+        const price = Number.isFinite(rawPrice) && rawPrice >= 0
+            ? rawPrice
+            : 0;
+
+        const quantity = Number.isFinite(rawQuantity) && rawQuantity > 0
+            ? Math.floor(rawQuantity)
+            : 1;
+
+        return {
+
+            name: name,
+
+            options: options,
+
+            price: price,
+
+            quantity: quantity,
+
+            total: price * quantity
+
+        };
+
+    }
+
+
+    /* =========================================
+       FORMAT PRICE
+    ========================================= */
+
+    function money(amount) {
+
+        return "$" + Number(amount).toFixed(2);
+
+    }
+
+
+    /* =========================================
+       CALCULATE ORDER TOTALS
+    ========================================= */
+
+    function calculateTotals() {
+
+        const subtotal = cart.reduce(function (sum, item) {
+
+            return sum + getProduct(item).total;
+
+        }, 0);
+
+
+        const shipping = cart.length === 0
+            ? 0
+            : subtotal >= FREE_SHIPPING_LIMIT
+                ? 0
+                : SHIPPING_CHARGE;
+
+
+        const total = subtotal + shipping;
+
+
+        return {
+
+            subtotal: subtotal,
+
+            shipping: shipping,
+
+            total: total
+
+        };
+
+    }
+
+
+    /* =========================================
+       DISPLAY CART PRODUCTS
+    ========================================= */
+
+    function renderCart() {
+
+        cart = loadCart();
+
+        const totals = calculateTotals();
+
+
+        const count = cart.reduce(function (sum, item) {
+
+            return sum + getProduct(item).quantity;
+
+        }, 0);
+
+
+        itemCountElement.textContent = count + " ITEMS";
+
+        orderItems.innerHTML = "";
+
+
+        if (cart.length === 0) {
+
+            orderItems.innerHTML = `
+                <p style="padding:25px 0;color:#AAB4BE;font-size:13px;">
+                    Your shopping bag is empty.
+                    <a href="accessories.html" style="color:#D6B77A;">
+                        Continue shopping
+                    </a>
+                </p>
+            `;
+
+            form.querySelector(".place-order").disabled = true;
+
+        } else {
+
+            form.querySelector(".place-order").disabled = false;
+
+
+            cart.forEach(function (item) {
+
+                const product = getProduct(item);
+
+
+                const row = document.createElement("div");
+
+                row.className = "order-item";
+
+
+                const info = document.createElement("div");
+
+                info.className = "item-info";
+
+
+                const title = document.createElement("h4");
+
+                title.textContent = product.name;
+
+
+                const details = document.createElement("p");
+
+                details.textContent =
+                    (product.options
+                        ? product.options + " · "
+                        : ""
+                    ) +
+                    "Qty: " + product.quantity;
+
+
+                const price = document.createElement("strong");
+
+                price.className = "item-price";
+
+                price.textContent = money(product.total);
+
+
+                info.appendChild(title);
+
+                info.appendChild(details);
+
+
+                row.appendChild(info);
+
+                row.appendChild(price);
+
+
+                orderItems.appendChild(row);
+
+            });
+
+        }
+
+
+        /* UPDATE SUMMARY */
+
+        subtotalElement.textContent = money(totals.subtotal);
+
+
+        shippingElement.textContent =
+            totals.shipping === 0
+                ? "FREE"
+                : money(totals.shipping);
+
+
+        totalElement.textContent = money(totals.total);
+
+
+        return totals;
+
+    }
+
+
+    /* =========================================
+       INITIAL CART DISPLAY
+    ========================================= */
+
+    renderCart();
+
+
+    /* =========================================
+       PLACE ORDER
+    ========================================= */
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+
+        /* CHECK FORM VALIDATION */
+
+        if (!form.checkValidity()) {
+
+            form.reportValidity();
+
+            return;
+
+        }
+
+
+        /* LOAD LATEST CART */
+
+        cart = loadCart();
+
+
+        if (cart.length === 0) {
+
+            alert("Your shopping bag is empty!");
+
+            renderCart();
+
+            return;
+
+        }
+
+
+        /* CUSTOMER INFORMATION */
+
+        const name = document.getElementById("name").value.trim();
+
+        const email = document.getElementById("email").value.trim();
+
+        const phone = document.getElementById("phone").value.trim();
+
+        const address = document.getElementById("address").value.trim();
+
+        const city = document.getElementById("city").value.trim();
+
+        const postal = document.getElementById("postal").value.trim();
+
+
+        /* PAYMENT METHOD */
+
+        const paymentInput = form.querySelector(
+            'input[name="payment"]:checked'
+        );
+
+
+        if (!paymentInput) {
+
+            alert("Please select a payment method.");
+
+            return;
+
+        }
+
+
+        const payment = paymentInput.value;
+
+
+        /* CALCULATE TOTAL */
+
+        const totals = calculateTotals();
+
+
+        /* GENERATE ORDER ID */
+
+        const orderId = "AA-" + Date.now().toString().slice(-10);
+
+
+        /* ORDER DATE */
+
+        const orderDate = new Date().toLocaleString();
+
+
+        /* FORMAT PRODUCTS FOR EMAIL */
+
+        const orderDetails = cart.map(function (item) {
+
+            const product = getProduct(item);
+
+
+            return [
+
+                "Product: " + product.name,
+
+                product.options
+                    ? "Options: " + product.options
+                    : "",
+
+                "Quantity: " + product.quantity,
+
+                "Price: " + money(product.price),
+
+                "Total: " + money(product.total),
+
+                "------------------------------"
+
+            ].filter(Boolean).join("\n");
+
+
+        }).join("\n\n");
+
+
+        /* =====================================
+           EMAILJS TEMPLATE PARAMETERS
+        ====================================== */
+
+        const templateParams = {
+
+            order_id: orderId,
+
+            order_date: orderDate,
+
+            name: name,
+
+            email: email,
+
+            reply_to: email,
+
+            phone: phone,
+
+            address: [
+                address,
+                city,
+                postal
+            ].filter(Boolean).join(", "),
+
+            orders: orderDetails,
+
+            payment_method: payment,
+
+            subtotal: money(totals.subtotal),
+
+            shipping: totals.shipping === 0
+                ? "FREE"
+                : money(totals.shipping),
+
+            total: money(totals.total),
+
+            notes: "No additional notes"
+
+        };
+
+
+        /* =====================================
+           DISABLE BUTTON
+        ====================================== */
+
+        const submitButton = form.querySelector(".place-order");
+
+        const originalText = submitButton.textContent;
+
+
+        submitButton.disabled = true;
+
+        submitButton.textContent = "PROCESSING ORDER...";
+
+
+        /* =====================================
+           SEND EMAIL THROUGH EMAILJS
+        ====================================== */
+
+        try {
+
+            console.log(
+                "Sending order to EmailJS...",
+                templateParams
+            );
+
+
+            const response = await emailjs.send(
+
+                SERVICE_ID,
+
+                TEMPLATE_ID,
+
+                templateParams
+
+            );
+
+
+            console.log("EmailJS Response:", response);
+
+
+            if (!response || response.status !== 200) {
+
+                throw new Error(
+                    "EmailJS returned an unsuccessful response."
+                );
+
+            }
+
+
+            /* =================================
+               EMAIL SENT SUCCESSFULLY
+            ================================== */
+
+
+            // CLEAR CART AFTER SUCCESSFUL EMAIL
+
+            localStorage.removeItem(CART_KEY);
+
+            localStorage.removeItem("accessoryTotal");
+
+
+            // HIDE CHECKOUT FORM
+
+            form.style.display = "none";
+
+
+            // SHOW SUCCESS MESSAGE
+
+            const successPanel = document.getElementById("success");
+
+            successPanel.style.display = "block";
+
+
+            // DISPLAY ORDER ID
+
+            document.getElementById("orderID").textContent =
+                "Order ID: " + orderId;
+
+
+            // REFRESH SUMMARY
+
+            renderCart();
+
+
+            console.log(
+                "ORDER SUCCESSFULLY PLACED:",
+                orderId
+            );
+
+
+        } catch (error) {
+
+
+            /* =================================
+               EMAILJS ERROR
+            ================================== */
+
+            console.error(
+                "EMAILJS ORDER ERROR:",
+                error
+            );
+
+
+            const errorMessage =
+                error?.text ||
+                error?.message ||
+                String(error);
+
+
+            alert(
+
+                "ORDER COULD NOT BE SENT!\n\n" +
+
+                "Status: " +
+                (error?.status || "Unknown") +
+
+                "\nError: " +
+                errorMessage +
+
+                "\n\nPlease check your EmailJS settings."
+
+            );
+
+
+        } finally {
+
+
+            // RESTORE BUTTON
+
+            submitButton.textContent = originalText;
+
+
+            // KEEP BUTTON DISABLED IF CART IS EMPTY
+
+            if (form.style.display !== "none") {
+
+                submitButton.disabled = cart.length === 0;
+
+            }
+
+        }
+
+    });
+
+
+})();
+
+
+/* =========================================
+   FLOATING SCROLL ARROW
+========================================= */
+
+(function () {
+
+    "use strict";
+
+
+    const scrollArrow = document.getElementById("scrollArrow");
+
+
+    if (!scrollArrow) return;
+
+
+    const arrowIcon = scrollArrow.querySelector("i");
+
+
+    if (!arrowIcon) return;
+
+
+    /* UPDATE ARROW POSITION */
+
+    function updateScrollArrow() {
+
+        const scrollPosition = window.scrollY;
+
+        const documentHeight =
+            document.documentElement.scrollHeight;
+
+        const windowHeight = window.innerHeight;
+
+
+        const maxScroll = Math.max(
+
+            0,
+
+            documentHeight - windowHeight
+
+        );
+
+
+        const isAtTop = scrollPosition <= 5;
+
+
+        const isAtBottom =
+            scrollPosition >= maxScroll - 5;
+
+
+        scrollArrow.classList.remove(
+
+            "show-scroll-top",
+
+            "show-scroll-down"
+
+        );
+
+
+        /* TOP: SHOW DOWN ARROW */
+
+        if (isAtTop && maxScroll > 5) {
+
+            arrowIcon.className = "bi bi-arrow-down";
+
+
+            scrollArrow.setAttribute(
+
+                "aria-label",
+
+                "Scroll to bottom"
+
+            );
+
+
+            scrollArrow.setAttribute(
+
+                "title",
+
+                "Scroll to bottom"
+
+            );
+
+
+            scrollArrow.classList.add(
+
+                "show-scroll-down"
+
+            );
+
+        }
+
+
+        /* BOTTOM: SHOW UP ARROW */
+
+        else if (isAtBottom && maxScroll > 5) {
+
+            arrowIcon.className = "bi bi-arrow-up";
+
+
+            scrollArrow.setAttribute(
+
+                "aria-label",
+
+                "Scroll to top"
+
+            );
+
+
+            scrollArrow.setAttribute(
+
+                "title",
+
+                "Scroll to top"
+
+            );
+
+
+            scrollArrow.classList.add(
+
+                "show-scroll-top"
+
+            );
+
+        }
+
+    }
+
+
+    /* ARROW CLICK */
+
+    scrollArrow.addEventListener("click", function () {
+
+        const maxScroll =
+
+            document.documentElement.scrollHeight -
+
+            window.innerHeight;
+
+
+        const isAtTop = window.scrollY <= 5;
+
+
+        window.scrollTo({
+
+            top: isAtTop ? maxScroll : 0,
+
+            behavior: "smooth"
+
+        });
+
+    });
+
+
+    /* SCROLL EVENT */
+
+    window.addEventListener(
+
+        "scroll",
+
+        updateScrollArrow,
+
+        { passive: true }
+
+    );
+
+
+    /* RESIZE EVENT */
+
+    window.addEventListener(
+
+        "resize",
+
+        updateScrollArrow
+
+    );
+
+
+    /* INITIAL CHECK */
+
+    updateScrollArrow();
+
+
+})();
+
+</script>
+
+
+</body>
+</html>

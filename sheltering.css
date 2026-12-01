@@ -1,0 +1,1916 @@
+
+/* =========================================================
+   ALPINE ASCENTS — MOUNTAIN SHELTERING
+   Clean & Optimized Stylesheet
+========================================================= */
+
+
+/* =========================================================
+   01. ROOT VARIABLES & RESET
+========================================================= */
+
+:root {
+    --navy: #172B3A;
+    --dark: #0B1118;
+    --dark-soft: #101D28;
+    --gold: #D6B77A;
+    --gold-light: #E8D1A1;
+    --glacier: #A8D5E5;
+    --white: #F4F5F2;
+    --muted: #AAB4BE;
+    --paper: #EEF1F0;
+    --ink: #172B3A;
+    --border: rgba(168, 213, 229, 0.15);
+
+    --heading-font: "Playfair Display", serif;
+    --body-font: "DM Sans", sans-serif;
+
+    --transition: 0.4s ease;
+    --shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--navy);
+}
+
+body {
+    font-family: var(--body-font);
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.75;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.sheltering-container {
+    width: min(1200px, 90%);
+    margin-inline: auto;
+}
+
+.section-pad {
+    padding: 115px 0;
+}
+
+
+/* =========================================================
+   02. HEADER
+========================================================= */
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
+    width: 100%;
+    height: 92px;
+
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+
+    transition: all 0.35s ease;
+}
+
+.main-header.header-scrolled {
+    height: 80px;
+    background: rgba(23, 43, 58, 0.85);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+    max-width: 1500px;
+    width: 90%;
+    height: 100%;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* LOGO */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-shrink: 0;
+}
+
+.logo-symbol {
+    width: 48px;
+    height: 48px;
+    color: var(--gold);
+    transition: transform 0.4s ease;
+}
+
+.brand-logo:hover .logo-symbol {
+    transform: translateY(-3px);
+}
+
+.logo-symbol svg {
+    width: 100%;
+    height: 100%;
+}
+
+.logo-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.logo-name {
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.logo-name b {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.logo-tagline {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+/* NAVIGATION */
+
+.navigation {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 31px;
+}
+
+.nav-item {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    border: none;
+    background: none;
+
+    color: var(--white);
+    font-family: var(--body-font);
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--gold);
+}
+
+.nav-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -11px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+    width: 100%;
+}
+
+.dropdown-trigger i {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+.nav-group.dropdown-open .dropdown-trigger i {
+    transform: rotate(180deg);
+}
+
+
+/* DROPDOWN */
+
+.nav-group {
+    position: relative;
+
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+}
+
+.mega-dropdown {
+    position: absolute;
+    top: calc(100% - 3px);
+    left: -25px;
+
+    width: 330px;
+    padding: 23px;
+
+    background: var(--navy);
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    border-top: 2px solid var(--gold);
+
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+
+    transition: all 0.3s ease;
+}
+
+.nav-group:hover .mega-dropdown,
+.nav-group.dropdown-open .mega-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.small-dropdown {
+    width: 300px;
+}
+
+.dropdown-heading {
+    padding-bottom: 17px;
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid rgba(168, 213, 229, 0.13);
+}
+
+.dropdown-heading span {
+    display: block;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.dropdown-heading p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.dropdown-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dropdown-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 10px;
+
+    color: #D1D9DF;
+    font-size: 12px;
+    font-weight: 500;
+
+    border-radius: 3px;
+    transition: all 0.25s ease;
+}
+
+.dropdown-links a i {
+    width: 18px;
+    color: var(--glacier);
+    font-size: 15px;
+}
+
+.dropdown-links a:hover {
+    padding-left: 17px;
+    color: var(--gold);
+    background: rgba(201, 169, 110, 0.08);
+}
+
+.dropdown-links a:hover i {
+    color: var(--gold);
+}
+
+
+/* 3D EXPLORER */
+
+.explorer-button {
+    height: 43px;
+    padding: 0 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    background: var(--gold);
+    color: #111820;
+
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+}
+
+.explorer-button:hover {
+    background: transparent;
+    color: var(--glacier);
+    border-color: var(--glacier);
+}
+
+.explorer-button i {
+    font-size: 15px;
+    transition: transform 0.3s ease;
+}
+
+.explorer-button:hover i {
+    transform: translate(3px, -3px);
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.mobile-toggle {
+    display: none;
+
+    width: 43px;
+    height: 43px;
+    padding: 10px;
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    background: transparent;
+    border: 1px solid rgba(201, 169, 110, 0.4);
+    border-radius: 3px;
+
+    cursor: pointer;
+}
+
+.mobile-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+
+    background: var(--gold);
+    transition: all 0.3s ease;
+}
+
+.mobile-toggle.toggle-active span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-toggle.toggle-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-toggle.toggle-active span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =========================================================
+   03. HERO SECTION
+========================================================= */
+
+.sheltering-hero {
+    position: relative;
+
+    min-height: 790px;
+    height: 100vh;
+    max-height: 960px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 12, 19, 0.94) 0%,
+            rgba(5, 12, 19, 0.78) 38%,
+            rgba(5, 12, 19, 0.25) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(5, 12, 19, 0.75),
+            transparent 60%
+        ),
+        url("image-sheltering-page/image1.jpg")
+        center 45% / cover no-repeat;
+
+    background-color: var(--dark);
+}
+
+.sheltering-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 75% 45%,
+            rgba(168, 213, 229, 0.12),
+            transparent 38%
+        );
+
+    pointer-events: none;
+}
+
+.sheltering-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(11, 17, 24, 0.18),
+        transparent 40%,
+        rgba(11, 17, 24, 0.3)
+    );
+}
+
+.sheltering-hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 760px;
+    padding-top: 65px;
+
+    animation: heroReveal 1s ease both;
+}
+
+.sheltering-eyebrow,
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--gold);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.sheltering-eyebrow {
+    margin-bottom: 26px;
+}
+
+.sheltering-eyebrow i {
+    font-size: 16px;
+}
+
+.sheltering-hero h1 {
+    margin-bottom: 25px;
+
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: clamp(48px, 6.2vw, 83px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.sheltering-hero h1 span,
+.sheltering-section-heading h2 span,
+.section-heading-center h2 span,
+.feature-content h2 span,
+.safety-content h2 span {
+    display: block;
+    color: var(--gold);
+}
+
+.sheltering-hero-content > p {
+    max-width: 630px;
+    margin-bottom: 35px;
+
+    color: rgba(244, 245, 242, 0.78);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.sheltering-hero-actions,
+.cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 17px;
+}
+
+
+/* =========================================================
+   04. BUTTONS
+========================================================= */
+
+.btn-gold,
+.btn-outline-light {
+    min-height: 56px;
+    padding: 15px 27px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    font-family: var(--body-font);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    border-radius: 2px;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.btn-gold {
+    color: var(--dark);
+    background: var(--gold);
+    border: 1px solid var(--gold);
+
+    box-shadow: 0 8px 24px rgba(214, 183, 122, 0.13);
+}
+
+.btn-gold:hover {
+    color: var(--gold);
+    background: transparent;
+    border-color: var(--gold);
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 13px 28px rgba(214, 183, 122, 0.2);
+}
+
+.btn-outline-light {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(244, 245, 242, 0.55);
+}
+
+.btn-outline-light:hover {
+    color: var(--dark);
+    background: var(--white);
+    border-color: var(--white);
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 13px 28px rgba(255, 255, 255, 0.12);
+}
+
+.btn-gold i,
+.btn-outline-light i {
+    transition: transform 0.35s ease;
+}
+
+.btn-gold:hover i,
+.btn-outline-light:hover i {
+    transform: translate(4px, -3px);
+}
+
+.btn-gold:active,
+.btn-outline-light:active {
+    transform: translateY(-1px) scale(0.97);
+}
+
+
+/* =========================================================
+   05. HERO BOTTOM LABEL
+========================================================= */
+
+.hero-bottom-label {
+    position: absolute;
+    bottom: 28px;
+    left: 5%;
+    right: 5%;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+
+    color: rgba(244, 245, 242, 0.7);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   06. INTRODUCTION
+========================================================= */
+
+.sheltering-intro {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.sheltering-section-heading {
+    margin-bottom: 25px;
+}
+
+.sheltering-section-heading .eyebrow {
+    color: #997B48;
+}
+
+.sheltering-section-heading h2,
+.section-heading-center h2,
+.feature-content h2,
+.safety-content h2 {
+    margin-top: 17px;
+    margin-bottom: 24px;
+
+    font-family: var(--heading-font);
+    font-size: clamp(36px, 4vw, 53px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.sheltering-section-heading h2 span {
+    color: #997B48;
+}
+
+.sheltering-intro .row > div > p {
+    margin-bottom: 17px;
+
+    color: #5E6C75;
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.intro-image-wrap {
+    position: relative;
+    height: 510px;
+
+    overflow: hidden;
+
+    box-shadow: 0 25px 60px rgba(23, 43, 58, 0.17);
+}
+
+.intro-image-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+
+    background: linear-gradient(
+        transparent,
+        rgba(5, 12, 19, 0.88)
+    );
+}
+
+.intro-image-wrap img,
+.feature-image-wrap img,
+.shelter-card-image img {
+    transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.intro-image-wrap:hover img,
+.feature-image-wrap:hover img {
+    transform: scale(1.075);
+}
+
+.image-caption {
+    position: absolute;
+    z-index: 2;
+    left: 30px;
+    right: 25px;
+    bottom: 28px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.image-caption span {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.image-caption strong {
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 15px;
+
+    color: #987944;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    transition: var(--transition);
+}
+
+.text-link:hover {
+    gap: 18px;
+    color: var(--ink);
+}
+
+
+/* =========================================================
+   07. SECTION HEADING
+========================================================= */
+
+.section-heading-center {
+    max-width: 750px;
+    margin: 0 auto 65px;
+
+    text-align: center;
+}
+
+.section-heading-center .eyebrow {
+    justify-content: center;
+}
+
+.section-heading-center h2 {
+    color: var(--white);
+}
+
+.section-heading-center h2 span {
+    color: var(--gold);
+}
+
+.section-heading-center > p {
+    max-width: 640px;
+    margin: auto;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   08. SHELTER TYPES
+========================================================= */
+
+.shelter-types {
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(168, 213, 229, 0.06),
+            transparent 35%
+        ),
+        var(--dark);
+}
+
+.shelter-card {
+    height: 100%;
+    overflow: hidden;
+
+    background: var(--dark-soft);
+    border: 1px solid var(--border);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.shelter-card:hover {
+    transform: translateY(-12px);
+    border-color: rgba(214, 183, 122, 0.55);
+
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.shelter-card-image {
+    position: relative;
+    height: 275px;
+    overflow: hidden;
+}
+
+.shelter-card:hover .shelter-card-image img {
+    transform: scale(1.09);
+}
+
+.shelter-card-image::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+
+    background: linear-gradient(
+        transparent,
+        rgba(5, 12, 19, 0.5)
+    );
+}
+
+.shelter-number {
+    position: absolute;
+    z-index: 2;
+    top: 17px;
+    left: 17px;
+
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--dark);
+    background: var(--gold);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.shelter-card-content {
+    padding: 29px 26px 30px;
+}
+
+.card-category {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.shelter-card-content h3 {
+    margin: 13px 0;
+
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.shelter-card-content p {
+    min-height: 105px;
+    margin-bottom: 24px;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+
+    transition: var(--transition);
+}
+
+.card-link:hover {
+    gap: 17px;
+    color: var(--gold-light);
+}
+
+
+/* =========================================================
+   09. FEATURE SECTIONS
+========================================================= */
+
+.shelter-feature {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.snow-shelters {
+    background: var(--dark-soft);
+    color: var(--white);
+}
+
+.mountain-huts {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.feature-image-wrap {
+    position: relative;
+    height: 520px;
+
+    overflow: hidden;
+
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.16);
+}
+
+.feature-image-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid rgba(214, 183, 122, 0.2);
+
+    pointer-events: none;
+}
+
+.image-side-label {
+    position: absolute;
+    z-index: 2;
+    bottom: 22px;
+    left: 22px;
+
+    padding: 10px 15px;
+
+    color: var(--dark);
+    background: var(--gold);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.feature-content .eyebrow {
+    color: #A48650;
+}
+
+.snow-shelters .feature-content .eyebrow {
+    color: var(--gold);
+}
+
+.feature-content h2 {
+    color: var(--ink);
+}
+
+.snow-shelters .feature-content h2 {
+    color: var(--white);
+}
+
+.feature-content h2 span {
+    color: #A48650;
+}
+
+.snow-shelters .feature-content h2 span {
+    color: var(--gold);
+}
+
+.feature-content > p {
+    margin-bottom: 18px;
+
+    color: #64727B;
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.snow-shelters .feature-content > p {
+    color: var(--muted);
+}
+
+.sheltering-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    margin: 25px 0 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.sheltering-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #53636D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.snow-shelters .sheltering-feature-list li {
+    color: #C4CDD3;
+}
+
+.sheltering-feature-list i {
+    color: #A48650;
+    font-size: 17px;
+}
+
+.snow-shelters .sheltering-feature-list i {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   10. SHELTER LOCATION & SAFETY
+========================================================= */
+
+.shelter-safety {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(9, 17, 25, 0.92),
+            rgba(9, 17, 25, 0.95)
+        ),
+        url("image-sheltering-page/image9.jpg")
+        center / cover no-repeat;
+}
+
+.safety-content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.safety-content .eyebrow,
+.safety-content h2 span {
+    color: var(--gold);
+}
+
+.safety-content h2 {
+    color: var(--white);
+}
+
+.safety-content > p {
+    max-width: 750px;
+    margin-bottom: 45px;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.safety-item {
+    height: 100%;
+    min-height: 130px;
+    padding: 23px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+
+    transition: var(--transition);
+}
+
+.safety-item:hover {
+    background: rgba(214, 183, 122, 0.08);
+    border-color: rgba(214, 183, 122, 0.45);
+
+    transform: translateY(-5px);
+}
+
+.safety-item > i {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.safety-item h3 {
+    margin-bottom: 7px;
+
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 19px;
+}
+
+.safety-item p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+FOOTER
+===================================== */
+.main-footer {
+    background: #121D27;
+    padding: 75px 8% 25px;
+    border-top: 1px solid rgba(201, 169, 110, 0.4);
+}
+.footer-container {
+    max-width: 1300px;
+    margin: auto;
+}
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
+    gap: 55px;
+    padding-bottom: 65px;
+}
+.footer-logo {
+    display: inline-block;
+    color: #F4F5F2;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+.footer-logo span {
+    color: #C9A96E;
+}
+.footer-tagline {
+    color: #A8D5E5;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+.footer-about {
+    max-width: 310px;
+    color: #AAB4BE;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 22px;
+}
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.footer-column h4 {
+    color: #C9A96E;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+.footer-column a {
+    color: #AAB4BE;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.footer-column a:hover {
+    color: #C9A96E;
+    transform: translateX(5px);
+}
+.footer-middle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(201, 169, 110, 0.2);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+}
+.footer-small-label {
+    color: #C9A96E;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+.footer-middle p {
+    color: #F4F5F2;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-top: 8px;
+}
+.footer-socials {
+    display: flex;
+    gap: 12px;
+}
+.footer-socials a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    color: #C9A96E;
+    border: 1px solid rgba(201, 169, 110, 0.5);
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.footer-socials a:hover {
+    background: #C9A96E;
+    color: #0B1118;
+}
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 25px;
+}
+.footer-bottom p {
+    color: #AAB4BE;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   12. ANIMATIONS
+========================================================= */
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes navigationReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   13. SCROLL ARROW
+========================================================= */
+
+.scroll-arrow {
+    position: fixed;
+    right: 34px;
+    bottom: 34px;
+    z-index: 9999;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(11, 17, 24, 0.78);
+    color: var(--gold);
+
+    border: 1px solid rgba(214, 183, 122, 0.65);
+    border-radius: 50%;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    font-size: 19px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(12px);
+
+    box-shadow:
+        0 5px 22px rgba(0, 0, 0, 0.22),
+        inset 0 0 12px rgba(214, 183, 122, 0.035);
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        transform 0.4s cubic-bezier(.2, .8, .2, 1),
+        box-shadow 0.4s ease,
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+.scroll-arrow::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+
+    border: 1px solid rgba(214, 183, 122, 0.16);
+    border-radius: 50%;
+
+    transition: all 0.4s ease;
+}
+
+.scroll-arrow:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+
+    opacity: 1;
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        0 0 22px rgba(214, 183, 122, 0.18);
+}
+
+.scroll-arrow:hover::before {
+    inset: -8px;
+    border-color: rgba(214, 183, 122, 0.35);
+}
+
+.scroll-arrow i {
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.scroll-arrow:hover i {
+    transform: translateY(2px);
+}
+
+/* Supports both existing JavaScript scroll systems */
+
+.scroll-arrow.show-scroll-top,
+.scroll-arrow.show-scroll-down,
+.scroll-arrow.show-scroll {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   14. PREMIUM GOLD SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--navy);
+    border: none;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #E8D19B 0%,
+        #D6B77A 50%,
+        #A98A50 100%
+    );
+
+    border-radius: 20px;
+    border: 1px solid var(--navy);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #F0D69B;
+}
+
+
+/* =========================================================
+   15. ACCESSIBILITY
+========================================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+
+/* =========================================================
+   16. RESPONSIVE DESIGN
+   Keep all responsive styles at the end
+========================================================= */
+
+
+/* LARGE TABLETS & SMALL LAPTOPS */
+
+@media (max-width: 1200px) {
+
+    .header-container {
+        width: 94%;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .logo-name {
+        font-size: 18px;
+    }
+
+    .nav-item {
+        font-size: 12px;
+    }
+
+    .footer-top {
+        gap: 35px;
+    }
+}
+
+
+/* TABLETS & MOBILE NAVIGATION */
+
+@media (max-width: 1050px) {
+
+    .main-header,
+    .main-header.header-scrolled {
+        height: 78px;
+    }
+
+    .header-container {
+        min-height: 78px;
+    }
+
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 78px);
+
+        overflow-y: auto;
+
+        padding: 15px 5% 25px;
+
+        background: var(--dark);
+        border-bottom: 1px solid rgba(201, 169, 110, 0.25);
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .navigation.navigation-open {
+        display: flex;
+        animation: navigationReveal 0.3s ease;
+    }
+
+    .nav-item {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        padding: 15px 0;
+        font-size: 14px;
+    }
+
+    .nav-item::after {
+        display: none;
+    }
+
+    .nav-group {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .dropdown-trigger {
+        text-align: left;
+    }
+
+    .mega-dropdown,
+    .small-dropdown {
+        position: static;
+
+        display: none;
+        width: 100%;
+
+        margin: 0 0 10px;
+        padding: 15px;
+
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+
+        box-shadow: none;
+
+        border: 1px solid rgba(201, 169, 110, 0.2);
+        border-top: 2px solid var(--gold);
+    }
+
+    .nav-group:hover .mega-dropdown {
+        display: none;
+    }
+
+    .nav-group.dropdown-open .mega-dropdown {
+        display: block;
+    }
+
+    .explorer-button {
+        width: fit-content;
+        margin-top: 15px;
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+
+/* MOBILE & SMALL TABLETS */
+
+@media (max-width: 767px) {
+
+    .section-pad {
+        padding: 80px 0;
+    }
+
+    .sheltering-hero {
+        min-height: 720px;
+        height: 90vh;
+
+        background-position: 60% center;
+    }
+
+    .sheltering-hero-content {
+        padding-top: 55px;
+    }
+
+    .sheltering-hero h1 {
+        font-size: clamp(43px, 10vw, 62px);
+        letter-spacing: -1px;
+    }
+
+    .sheltering-hero-content > p {
+        font-size: 13px;
+    }
+
+    .sheltering-hero-actions {
+        max-width: 310px;
+
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sheltering-hero-actions .btn-gold,
+    .sheltering-hero-actions .btn-outline-light {
+        width: 100%;
+    }
+
+    .hero-bottom-label {
+        bottom: 20px;
+        gap: 8px;
+    }
+
+    .hero-bottom-label span {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .intro-image-wrap,
+    .feature-image-wrap {
+        height: 390px;
+    }
+
+    .shelter-card-image {
+        height: 250px;
+    }
+
+    .shelter-card-content p {
+        min-height: auto;
+    }
+
+    .section-heading-center {
+        margin-bottom: 45px;
+    }
+
+    .section-heading-center h2,
+    .sheltering-section-heading h2,
+    .feature-content h2,
+    .safety-content h2 {
+        font-size: 38px;
+    }
+
+    .footer-top {
+        gap: 35px 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-middle {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .header-container {
+        width: 92%;
+    }
+
+    .logo-symbol {
+        width: 39px;
+        height: 39px;
+    }
+
+    .logo-name {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .logo-tagline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .mobile-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .sheltering-hero {
+        min-height: 690px;
+    }
+
+    .sheltering-hero h1 {
+        font-size: 43px;
+    }
+
+    .sheltering-eyebrow,
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .image-caption {
+        left: 18px;
+        bottom: 20px;
+    }
+
+    .image-caption strong {
+        font-size: 20px;
+    }
+
+    .intro-image-wrap,
+    .feature-image-wrap {
+        height: 320px;
+    }
+
+    .shelter-card-image {
+        height: 225px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* SMALL SCREENS — SCROLL ARROW */
+
+@media (max-width: 576px) {
+
+    .scroll-arrow {
+        width: 46px;
+        height: 46px;
+
+        right: 19px;
+        bottom: 20px;
+
+        font-size: 17px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .scroll-arrow,
+    .scroll-arrow::before,
+    .scroll-arrow i {
+        transition: none;
+    }
+}
+/* ===================================
+   PREMIUM FLOATING MOUNTAIN CLOCK
+=================================== */
+
+.mountain-clock {
+    position: fixed;
+    left: 25px;
+    bottom: 25px;
+    z-index: 9990;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.mountain-clock-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 17px;
+
+    background: rgba(12, 23, 32, .95);
+    color: #F4F5F2;
+
+    border: 1px solid rgba(214, 183, 122, .35);
+    border-radius: 50px;
+
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+
+    transition: .3s ease;
+}
+
+.mountain-clock-toggle:hover {
+    border-color: #D6B77A;
+    transform: translateY(-2px);
+}
+
+.mountain-clock-toggle > i:first-child {
+    color: #D6B77A;
+    font-size: 17px;
+}
+
+#clockMiniTime {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-arrow {
+    color: #D6B77A;
+    font-size: 11px;
+    transition: transform .3s ease;
+}
+
+.mountain-clock.clock-open .clock-arrow {
+    transform: rotate(180deg);
+}
+
+.mountain-clock-panel {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+
+    width: 270px;
+    padding: 22px;
+
+    background: #0C1720;
+    color: #F4F5F2;
+
+    border: 1px solid rgba(214, 183, 122, .3);
+    border-radius: 18px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: .3s ease;
+}
+
+.mountain-clock.clock-open .mountain-clock-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.clock-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #D6B77A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.clock-panel-heading i {
+    font-size: 18px;
+}
+
+.clock-full-date {
+    margin-top: 18px;
+    color: #AAB4BE;
+    font-size: 12px;
+}
+
+.clock-full-time {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-label {
+    margin-top: 8px;
+    color: #D6B77A;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+
+    .mountain-clock {
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .mountain-clock-toggle {
+        padding: 11px 14px;
+        gap: 9px;
+    }
+
+    .mountain-clock-panel {
+        width: 250px;
+    }
+}

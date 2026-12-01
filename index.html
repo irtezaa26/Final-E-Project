@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine Ascents | Explore Beyond Limits</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- APNI PURANI CSS -->
+    <link rel="stylesheet" href="style.css">
+
+   
+    <style>
+
+       
+        body {
+            animation: pageFade 0.8s ease both;
+        }
+
+        @keyframes pageFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+       
+        section, footer {
+            animation: fadeUp 0.9s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        
+        .fade-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-scroll.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+      
+        .main-header,
+        .header-container,
+        .header-brand-group {
+            overflow: visible !important;
+        }
+
+        .brand-logo .logo-content {
+            display: flex;
+            flex-direction: column;
+            line-height: 0.8;
+            overflow: visible;
+        }
+
+       
+        .brand-logo .logo-name {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #fff;
+            display: inline-block;
+            white-space: nowrap;
+            animation: logoFromLeft 0.9s ease-out both;
+        }
+
+        @keyframes logoFromLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-350px);
+            }
+            60% {
+                opacity: 1;
+                transform: translateX(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .brand-logo .logo-name b {
+            color: #D6B77A;
+        }
+
+     
+        .brand-logo .logo-tagline {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #D6B77A;
+            display: inline-block;
+            white-space: nowrap;
+            animation: taglineFromRight 1s ease-out 0.4s both;
+        }
+
+        @keyframes taglineFromRight {
+            0% {
+                opacity: 0;
+                transform: translateX(350px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+  
+        .brand-logo .logo-symbol {
+            animation: symbolFromTop 1s ease-out both;
+        }
+
+        @keyframes symbolFromTop {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        
+        .aa-three-card {
+            transition: all 0.4s ease;
+        }
+
+        .aa-three-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header" id="mainHeader">
+    <div class="header-container">
+
+        <!-- Logo + Visitor -->
+        <div class="header-brand-group">
+
+            <div class="visitor-counter">
+                <i class="bi bi-eye"></i>
+                <div class="visitor-counter-info">
+                    <span>VISITORS</span>
+                    <strong id="visitorCount">0</strong>
+                </div>
+            </div>
+
+            <a href="index.html" class="brand-logo">
+                <div class="logo-symbol">
+                    <svg viewBox="0 0 70 55" fill="none">
+                        <path d="M3 49L25 8L39 33L48 19L67 49H3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M17 23L25 8L34 25L27 20L23 25Z" fill="currentColor"/>
+                        <path d="M42 28L48 19L56 33L49 29L46 33Z" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <div class="logo-content">
+                    <span class="logo-name">ALPINE <b>ASCENTS</b></span>
+                    <span class="logo-tagline">EXPLORE BEYOND LIMITS</span>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navigation" id="navigation">
+            <a href="index.html" class="nav-item">Home</a>
+
+            <!-- Explore -->
+            <div class="nav-group">
+                <button class="nav-item dropdown-trigger" type="button">
+                    Explore <i class="bi bi-chevron-down"></i>
+                </button>
+                <div class="mega-dropdown">
+                    <div class="dropdown-heading">
+                        <span>THE WORLD OF MOUNTAINEERING</span>
+                        <p>Learn about the art of climbing.</p>
+                    </div>
+                    <div class="dropdown-links">
+                        <a href="mountain-explorer.html"><i class="bi bi-info-circle"></i><span>Mountain Explore</span></a>
+                        <a href="history.html"><i class="bi bi-clock-history"></i><span>History of Mountaineering</span></a>
+                        <a href="types.html"><i class="bi bi-signpost-split"></i><span>Types of Mountaineering</span></a>
+                        <a href="techniques.html"><i class="bi bi-compass"></i><span>Mountaineering Techniques</span></a>
+                        <a href="sheltering.html"><i class="bi bi-house"></i><span>Sheltering</span></a>
+                        <a href="hazards.html"><i class="bi bi-exclamation-triangle"></i><span>Mountaineering Hazards</span></a>
+                        <a href="records.html"><i class="bi bi-trophy"></i><span>Mountaineering Records</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discover -->
+            <div class="nav-group">
+                <button class="nav-item dropdown-trigger" type="button">
+                    Discover <i class="bi bi-chevron-down"></i>
+                </button>
+                <div class="mega-dropdown small-dropdown">
+                    <div class="dropdown-heading">
+                        <span>INSPIRATION & COMMUNITY</span>
+                        <p>Discover people and achievements.</p>
+                    </div>
+                    <div class="dropdown-links">
+                        <a href="organizations.html"><i class="bi bi-globe2"></i><span>Organizations & Clubs</span></a>
+                        <a href="success-stories.html"><i class="bi bi-award"></i><span>Success Stories</span></a>
+                        <a href="about.html"><i class="bi bi-info-circle"></i><span>About Us</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources -->
+            <div class="nav-group">
+                <button class="nav-item dropdown-trigger" type="button">
+                    Resources <i class="bi bi-chevron-down"></i>
+                </button>
+                <div class="mega-dropdown small-dropdown">
+                    <div class="dropdown-heading">
+                        <span>EXPLORE MORE</span>
+                        <p>Knowledge, media and guidance.</p>
+                    </div>
+                    <div class="dropdown-links">
+                        <a href="gallerypage.html"><i class="bi bi-images"></i><span>Gallery</span></a>
+                        <a href="developments.html"><i class="bi bi-newspaper"></i><span>Latest Developments</span></a>
+                        <a href="guidelines.html"><i class="bi bi-journal-check"></i><span>General Guidelines</span></a>
+                        <a href="accessories.html"><i class="bi bi-backpack"></i><span>Accessories</span></a>
+                        <a href="feedback.html"><i class="bi bi-chat-square-text"></i><span>Feedback</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="contact.html" class="explorer-button">
+                <span>CONTACT</span>
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+        </nav>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>
+
+<!-- ================= VIDEO ================= -->
+<section class="mountain-video-section">
+    <video class="mountain-intro-video" autoplay muted loop playsinline preload="auto">
+        <source src="Vedio-home-page/vedio4.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about-section">
+    <div class="about-container">
+        <div class="about-label"><span></span> THE WORLD OF MOUNTAINEERING</div>
+        <h2 class="about-heading">Beyond the Peaks,<br><span>Beyond the Limits.</span></h2>
+        <div class="about-content">
+            <div class="about-line"></div>
+            <div class="about-description">
+                <p class="about-intro">Mountaineering is more than reaching the summit. It is a journey of courage, determination, exploration and respect for nature.</p>
+                <p>Alpine Ascents takes you into the fascinating world of mountains, from the history of legendary expeditions to modern climbing techniques. Discover different mountaineering styles, explore historic peaks and glaciers, learn about mountain hazards and sheltering, and experience the inspiring stories of climbers who have pushed beyond their limits.</p>
+                <p>Whether you are discovering mountaineering for the first time or exploring its remarkable achievements, this is your gateway to the world above the clouds.</p>
+            </div>
+        </div>
+        <div class="about-bottom"><span>EXPLORE THE UNKNOWN</span><span class="about-year">ALPINE ASCENTS</span></div>
+    </div>
+</section>
+
+
+<!-- ================= MOUNTAIN EXPLORER ================= -->
+<section class="aa-three-explorer" id="mountainExplorer">
+
+    <div class="aa-three-heading">
+        <span>THE WORLD'S GREATEST PEAKS</span>
+        <h2>Explore The Mountains</h2>
+        <p>Discover the world's most extraordinary mountain destinations.</p>
+    </div>
+
+    <div class="aa-three-carousel">
+
+        <button class="aa-three-arrow aa-three-prev" id="aaThreePrev">&#10094;</button>
+
+        <div class="aa-three-window">
+            <div class="aa-three-track" id="aaThreeTrack">
+
+                <!-- Everest -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/Image1.jpeg" data-hover="image-home-page/image1-hover.jpeg" alt="Mount Everest">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Mount Everest</h3>
+                            <p class="aa-three-meta">Nepal / China · 8,848.86 m</p>
+                            <p>The highest mountain on Earth, standing proudly in the Himalayas.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Mount Everest">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- K2 -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image2.jpeg" data-hover="image-home-page/image2-hover.jpeg" alt="K2">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>K2</h3>
+                            <p class="aa-three-meta">Pakistan / China · 8,611 m</p>
+                            <p>Known as the Savage Mountain, K2 is famous for its extreme climbing challenges.</p>
+                            <button class="aa-three-explore-btn" data-mountain="K2">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kangchenjunga -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image3.jpeg" data-hover="image-home-page/image3-hover.jpeg" alt="Kangchenjunga">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Kangchenjunga</h3>
+                            <p class="aa-three-meta">Nepal / India · 8,586 m</p>
+                            <p>The world's third-highest mountain, surrounded by spectacular Himalayan landscapes.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Kangchenjunga">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lhotse -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image4.jpeg" data-hover="image-home-page/image4-hover.jpeg" alt="Lhotse">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Lhotse</h3>
+                            <p class="aa-three-meta">Nepal / China · 8,516 m</p>
+                            <p>Located close to Everest, Lhotse is known for its dramatic steep faces.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Lhotse">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Makalu -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image5.jpeg" data-hover="image-home-page/image5-hover.jpeg" alt="Makalu">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Makalu</h3>
+                            <p class="aa-three-meta">Nepal / China · 8,485 m</p>
+                            <p>A magnificent Himalayan peak recognized by its distinctive pyramid shape.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Makalu">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cho Oyu -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image6.jpeg" data-hover="image-home-page/image6-hover.jpeg" alt="Cho Oyu">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Cho Oyu</h3>
+                            <p class="aa-three-meta">Nepal / China · 8,188 m</p>
+                            <p>One of the world's highest peaks, admired for its impressive Himalayan setting.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Cho Oyu">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dhaulagiri -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image7.jpeg" data-hover="image-home-page/image7-hover.jpeg" alt="Dhaulagiri">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Dhaulagiri</h3>
+                            <p class="aa-three-meta">Nepal · 8,167 m</p>
+                            <p>A spectacular mountain massif with enormous snow-covered slopes.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Dhaulagiri I">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manaslu -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image8.jpeg" data-hover="image-home-page/image8-hover.jpeg" alt="Manaslu">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Manaslu</h3>
+                            <p class="aa-three-meta">Nepal · 8,163 m</p>
+                            <p>Known as the Mountain of the Spirit, Manaslu offers remarkable alpine scenery.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Manaslu">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nanga Parbat -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image9.jpeg" data-hover="image-home-page/image9-hover.jpeg" alt="Nanga Parbat">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Nanga Parbat</h3>
+                            <p class="aa-three-meta">Pakistan · 8,126 m</p>
+                            <p>Pakistan's famous Killer Mountain, known for its enormous Rupal Face.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Nanga Parbat">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Annapurna -->
+                <div class="aa-three-card">
+                    <div class="aa-three-card-inner">
+                        <div class="aa-three-image">
+                            <img src="image-home-page/image10.jpeg" data-hover="image-home-page/image10-hover.jpeg" alt="Annapurna I">
+                        </div>
+                        <div class="aa-three-card-content">
+                            <h3>Annapurna I</h3>
+                            <p class="aa-three-meta">Nepal · 8,091 m</p>
+                            <p>A legendary Himalayan peak renowned for its challenging climbing routes.</p>
+                            <button class="aa-three-explore-btn" data-mountain="Annapurna I">Explore Mountain</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <button class="aa-three-arrow aa-three-next" id="aaThreeNext">&#10095;</button>
+
+    </div>
+
+    <div class="aa-three-controls">
+        <span class="aa-three-counter" id="aaThreeCounter">01 — 03 / 10</span>
+        <div class="aa-three-dots" id="aaThreeDots"></div>
+    </div>
+
+</section>
+
+
+
+
+<!-- ================= STORY ================= -->
+<section class="mountaineering-story">
+    <div class="story-container">
+        <div class="story-top">
+            <span class="story-label">THE SPIRIT OF ADVENTURE</span>
+            <h2>Every Mountain Has a <span>Story.</span></h2>
+        </div>
+        <div class="story-content">
+            <div class="story-left">
+                <h3>Beyond the Ordinary.<br>Into the Extraordinary.</h3>
+                <p>Mountains have always inspired humanity to explore the unknown. Their towering peaks, frozen glaciers and breathtaking landscapes represent the beauty and power of nature.</p>
+                <p>Mountaineering is a journey that demands courage, patience, teamwork and determination. Every expedition brings new challenges and unforgettable experiences.</p>
+            </div>
+            <div class="story-right">
+                <div class="story-item"><span>01</span><div><h4>Explore</h4><p>Discover extraordinary mountain landscapes and remarkable destinations around the world.</p></div></div>
+                <div class="story-item"><span>02</span><div><h4>Learn</h4><p>Understand climbing techniques, mountain safety, equipment and expedition planning.</p></div></div>
+                <div class="story-item"><span>03</span><div><h4>Experience</h4><p>Explore the stories of legendary climbers and their unforgettable achievements.</p></div></div>
+            </div>
+        </div>
+        <div class="story-bottom"><span>THE MOUNTAINS ARE CALLING</span><span>ALPINE ASCENTS</span></div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">ALPINE <span>ASCENTS</span></a>
+                <p class="footer-tagline">EXPLORE BEYOND LIMITS</p>
+                <p class="footer-about">Discover the fascinating world of mountaineering. Explore legendary peaks, learn about climbing adventures and experience the beauty of mountains.</p>
+            </div>
+            <div class="footer-column">
+                <h4>EXPLORE</h4>
+                <a href="index.html">Home</a>
+                <a href="history.html">History of Mountaineering</a>
+                <a href="types.html">Types of Mountaineering</a>
+                <a href="techniques.html">Climbing Techniques</a>
+                <a href="records.html">Mountaineering Records</a>
+            </div>
+            <div class="footer-column">
+                <h4>DISCOVER</h4>
+                <a href="sheltering.html">Sheltering</a>
+                <a href="hazards.html">Mountain Hazards</a>
+                <a href="organizations.html">Organizations & Clubs</a>
+                <a href="success-stories.html">Success Stories</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-column">
+                <h4>RESOURCES</h4>
+                <a href="gallerypage.html">Mountain Gallery</a>
+                <a href="developments.html">Latest Developments</a>
+                <a href="guidelines.html">General Guidelines</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="footer-middle">
+            <div><span class="footer-small-label">FOLLOW THE JOURNEY</span><p>Explore. Discover. Reach Beyond.</p></div>
+            <div class="footer-socials"><a href="#">IG</a><a href="#">FB</a><a href="#">YT</a></div>
+        </div>
+    </div>
+</footer>
+
+<!-- ================= CLOCK ================= -->
+<div class="mountain-clock" id="mountainClock">
+    <button class="mountain-clock-toggle" id="clockToggle">
+        <i class="bi bi-mountain"></i>
+        <span id="clockMiniTime">00:00</span>
+        <i class="bi bi-chevron-up clock-arrow" id="clockArrow"></i>
+    </button>
+    <div class="mountain-clock-panel" id="clockPanel">
+        <div class="clock-panel-heading"><span>ALPINE ASCENTS</span><i class="bi bi-compass"></i></div>
+        <div class="clock-full-date" id="clockFullDate">Loading date...</div>
+        <div class="clock-full-time" id="clockFullTime">00:00:00</div>
+    </div>
+</div>
+
+<button id="scrollArrow" class="scroll-arrow" type="button"><i class="bi bi-arrow-down"></i></button>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(document).ready(function () {
+
+    // ---------- 1. HEADER / MENU ----------
+    const header = $("#mainHeader");
+    const navigation = $("#navigation");
+    const mobileToggle = $("#mobileToggle");
+    const dropdownGroups = $(".nav-group");
+
+    // Mobile menu kholna / band karna
+    mobileToggle.on("click", function () {
+        navigation.toggleClass("navigation-open");
+        const opened = navigation.hasClass("navigation-open");
+        $(this).toggleClass("toggle-active", opened).attr("aria-expanded", opened);
+        if (!opened) dropdownGroups.removeClass("dropdown-open");
+    });
+
+    // Dropdown kholna
+    $(".dropdown-trigger").on("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const group = $(this).closest(".nav-group");
+        const isOpen = group.hasClass("dropdown-open");
+        dropdownGroups.removeClass("dropdown-open");
+        if (!isOpen) group.addClass("dropdown-open");
+    });
+
+    // Bahar click pe dropdown band
+    $(document).on("click", function (e) {
+        if (!$(e.target).closest(".nav-group").length) {
+            dropdownGroups.removeClass("dropdown-open");
+        }
+    });
+
+    $(".navigation a").on("click", function () {
+        if (window.innerWidth <= 1050) {
+            navigation.removeClass("navigation-open");
+            mobileToggle.removeClass("toggle-active").attr("aria-expanded", "false");
+            dropdownGroups.removeClass("dropdown-open");
+        }
+    });
+
+
+    function updateHeader() {
+        header.toggleClass("header-scrolled", $(window).scrollTop() > 35);
+    }
+    updateHeader();
+    $(window).on("scroll", updateHeader);
+
+    
+    let currentPage = window.location.pathname.split("/").pop() || "index.html";
+    $(".navigation a").each(function () {
+        if ($(this).attr("href") === currentPage) {
+            $(this).addClass("active");
+            $(this).closest(".nav-group").find(".dropdown-trigger").addClass("active");
+        }
+    });
+
+        const track = $("#aaThreeTrack");
+    const cards = $(".aa-three-card");
+    const prevBtn = $("#aaThreePrev");
+    const nextBtn = $("#aaThreeNext");
+    const dotsContainer = $("#aaThreeDots");
+    const counter = $("#aaThreeCounter");
+    let currentIndex = 0;
+    let visibleCards = window.innerWidth <= 600 ? 1 : 3;
+
+    function getMaxIndex() {
+        return Math.max(0, cards.length - visibleCards);
+    }
+
+    function createDots() {
+        dotsContainer.empty();
+        for (let i = 0; i <= getMaxIndex(); i++) {
+            const dot = $("<button>", { class: "aa-three-dot", type: "button" });
+            dot.on("click", function () {
+                currentIndex = i;
+                showSlide();
+            });
+            dotsContainer.append(dot);
+        }
+    }
+
+    function showSlide() {
+        currentIndex = Math.max(0, Math.min(currentIndex, getMaxIndex()));
+        track.css("transform", "translateX(-" + (currentIndex * 10) + "%)");
+        const first = String(currentIndex + 1).padStart(2, "0");
+        const last = String(Math.min(currentIndex + visibleCards, cards.length)).padStart(2, "0");
+        counter.text(first + " — " + last + " / " + String(cards.length).padStart(2, "0"));
+        $(".aa-three-dot").removeClass("active").eq(currentIndex).addClass("active");
+        prevBtn.prop("disabled", currentIndex === 0);
+        nextBtn.prop("disabled", currentIndex === getMaxIndex());
+    }
+
+    prevBtn.on("click", function () {
+        if (currentIndex > 0) { currentIndex--; showSlide(); }
+    });
+
+    nextBtn.on("click", function () {
+        if (currentIndex < getMaxIndex()) { currentIndex++; showSlide(); }
+    });
+
+    createDots();
+    showSlide();
+
+    // Mobile pe resize pe slider dobara set
+    $(window).on("resize", function () {
+        const newVisible = window.innerWidth <= 600 ? 1 : 3;
+        if (newVisible !== visibleCards) {
+            visibleCards = newVisible;
+            currentIndex = 0;
+            createDots();
+            showSlide();
+        }
+    });
+
+   
+$(".aa-three-explore-btn").on("click", function () {
+
+    const mountainName = $(this).attr("data-mountain");
+
+    window.location.href =
+        "mountain-explorer.html?mountain=" +
+        encodeURIComponent(mountainName);
+
+});
+
+   
+    $(".aa-three-image img").each(function () {
+        const image = $(this);
+        const original = image.attr("src");
+        const hover = image.attr("data-hover");
+        if (!hover) return;
+        $("<img>").attr("src", hover); 
+        image.on("mouseenter", function () { image.attr("src", hover); });
+        image.on("mouseleave", function () { image.attr("src", original); });
+    });
+
+    // ---------- 5. SCROLL ARROW ----------
+    const scrollArrow = $("#scrollArrow");
+    function updateScrollArrow() {
+        if (!scrollArrow.length) return;
+        const scrollPos = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        scrollArrow.removeClass("show-scroll-top show-scroll-down");
+        if (scrollPos <= 5) {
+            scrollArrow.html('<i class="bi bi-arrow-down"></i>').addClass("show-scroll-down");
+        } else if (scrollPos >= maxScroll - 5) {
+            scrollArrow.html('<i class="bi bi-arrow-up"></i>').addClass("show-scroll-top");
+        }
+    }
+    scrollArrow.on("click", function () {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo({ top: window.scrollY <= 5 ? maxScroll : 0, behavior: "smooth" });
+    });
+    window.addEventListener("scroll", updateScrollArrow, { passive: true });
+    updateScrollArrow();
+
+        const fadeItems = document.querySelectorAll('section, .aa-three-card, .story-item, h2, h3');
+    fadeItems.forEach(function (el) {
+        el.classList.add('fade-scroll');
+    });
+
+    function checkFade() {
+        fadeItems.forEach(function (el) {
+            const top = el.getBoundingClientRect().top;
+            if (top < window.innerHeight - 80) {
+                el.classList.add('show');
+            }
+        });
+    }
+    window.addEventListener('scroll', checkFade);
+    checkFade();
+
+});
+
+// ---------- 7. VISITOR COUNTER ----------
+(function () {
+    const counter = document.getElementById("visitorCount");
+    if (!counter) return;
+    try {
+        let total = Number(localStorage.getItem("alpineAscentsVisitors")) || 0;
+        total++;
+        localStorage.setItem("alpineAscentsVisitors", String(total));
+        counter.textContent = total.toLocaleString("en-US");
+    } catch (e) {
+        counter.textContent = "0";
+    }
+})();
+
+// ---------- 8. CLOCK ----------
+(function () {
+    const clock = document.getElementById("mountainClock");
+    const toggle = document.getElementById("clockToggle");
+    const miniTime = document.getElementById("clockMiniTime");
+    const fullTime = document.getElementById("clockFullTime");
+    const fullDate = document.getElementById("clockFullDate");
+    if (!clock || !toggle) return;
+
+    toggle.addEventListener("click", function () {
+        clock.classList.toggle("clock-open");
+    });
+
+    function updateClock() {
+        const now = new Date();
+        miniTime.textContent = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+        fullTime.textContent = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+        fullDate.textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+})();
+</script>
+
+</body>
+</html>

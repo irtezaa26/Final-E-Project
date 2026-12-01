@@ -1,0 +1,2050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine Ascents | General Guidelines</title>
+    <meta name="description" content="Learn the general guidelines for safe, responsible and enjoyable mountaineering with Alpine Ascents.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #172B3A;
+            --dark-navy: #121D27;
+            --gold: #D6B77A;
+            --glacier: #A8D5E5;
+            --light: #F4F5F2;
+            --muted: #AAB4BE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        /* ===================================
+           SHARED HEADER - GALLERY STYLE
+        =================================== */
+
+        .main-header {
+            width: 100%;
+            height: 92px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--navy);
+            border-bottom: 1px solid rgba(214,183,122,.35);
+            transition: height .3s ease, box-shadow .3s ease;
+        }
+
+        .main-header.header-scrolled {
+            height: 80px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.18);
+        }
+
+        .header-container {
+            width: 100%;
+            max-width: 1440px;
+            height: 100%;
+            margin: auto;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--light);
+            flex-shrink: 0;
+        }
+
+        .logo-symbol {
+            width: 48px;
+            height: 42px;
+            color: var(--gold);
+        }
+
+        .logo-symbol svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .logo-name {
+            color: var(--light);
+            font-family: "Playfair Display", serif;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            white-space: nowrap;
+        }
+
+        .logo-name b {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .logo-tagline {
+            color: #B9C5CD;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 2.3px;
+        }
+
+        .navigation {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-item {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #F4F5F2;
+            text-decoration: none;
+            font-family: "DM Sans", sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .2px;
+            cursor: pointer;
+            transition: color .25s ease;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover,
+        .nav-item:focus,
+        .nav-group.dropdown-open > .nav-item {
+            color: var(--gold);
+        }
+
+        .nav-item::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 25px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width .25s ease;
+        }
+
+        .nav-item:hover::after,
+        .nav-group.dropdown-open > .nav-item::after {
+            width: 100%;
+        }
+
+        .nav-item i {
+            font-size: 10px;
+            transition: transform .25s ease;
+        }
+
+        .nav-group {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-group.dropdown-open > .nav-item i {
+            transform: rotate(180deg);
+        }
+
+        .mega-dropdown {
+            position: absolute;
+            top: calc(100% - 1px);
+            left: -23px;
+            width: 330px;
+            padding: 23px;
+            background: var(--navy);
+            border-top: 2px solid var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,.25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+            z-index: 1001;
+        }
+
+        .small-dropdown {
+            width: 300px;
+        }
+
+        .nav-group:hover > .mega-dropdown,
+        .nav-group.dropdown-open > .mega-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-heading {
+            margin-bottom: 16px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .dropdown-heading > span {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+        }
+
+        .dropdown-heading p {
+            margin: 7px 0 0;
+            color: #AAB4BE;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .dropdown-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .dropdown-links a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 9px;
+            border-radius: 3px;
+            color: #E5E9EC;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background .25s ease, color .25s ease, padding .25s ease;
+        }
+
+        .dropdown-links a i {
+            width: 17px;
+            color: var(--glacier);
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .dropdown-links a:hover {
+            color: var(--gold);
+            background: rgba(214,183,122,.10);
+            padding-left: 14px;
+        }
+
+        .dropdown-links a:hover i {
+            color: var(--gold);
+        }
+
+        /* CONTACT BUTTON */
+        .explorer-button {
+            height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 17px;
+            border: 1px solid var(--gold);
+            border-radius: 5px;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            font-family: "DM Sans", sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            transition: background .25s ease, color .25s ease;
+        }
+
+        .explorer-button i {
+            font-size: 13px;
+        }
+
+        .explorer-button:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* MOBILE BUTTON */
+        .mobile-toggle {
+            width: 42px;
+            height: 42px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(214,183,122,.5);
+            border-radius: 4px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 20px;
+            height: 2px;
+            background: var(--gold);
+            transition: .3s ease;
+        }
+
+        .mobile-toggle.toggle-active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .mobile-toggle.toggle-active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.toggle-active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* ===================================
+           GENERAL GUIDELINES PAGE
+        =================================== */
+
+        .guidelines-page {
+            background: #F4F5F2;
+            color: #172B3A;
+        }
+
+        .guidelines-hero {
+            min-height: 440px;
+            display: flex;
+            align-items: center;
+            padding: 100px 8%;
+            background:
+                linear-gradient(90deg, rgba(11,17,24,.92), rgba(11,17,24,.45)),
+                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800") center/cover no-repeat;
+        }
+
+        .guidelines-hero-content {
+            max-width: 750px;
+        }
+
+        .guidelines-label {
+            color: #D6B77A;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .guidelines-hero h1 {
+            color: #F4F5F2;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.12;
+            margin: 22px 0;
+        }
+
+        .guidelines-hero h1 span {
+            color: #D6B77A;
+        }
+
+        .guidelines-hero p {
+            color: #D1D9DF;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 600px;
+        }
+
+        .guidelines-section {
+            padding: 85px 8%;
+        }
+
+        .guidelines-container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .guidelines-heading {
+            margin-bottom: 40px;
+        }
+
+        .guidelines-heading > span {
+            color: #9B7D45;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+        }
+
+        .guidelines-heading h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(32px, 4vw, 48px);
+            margin: 13px 0;
+            color: #172B3A;
+        }
+
+        .guidelines-heading h2 span {
+            color: #A98A51;
+            font-size: inherit;
+            letter-spacing: 0;
+        }
+
+        .guidelines-heading p {
+            color: #657C8C;
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .featured-guideline {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            background: #172B3A;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 75px;
+        }
+
+        .featured-guideline-image {
+            min-height: 380px;
+        }
+
+        .featured-guideline-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-guideline-content {
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-guideline-content > span {
+            color: #D6B77A;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .featured-guideline-content h2 {
+            color: #F4F5F2;
+            font-family: "Playfair Display", serif;
+            font-size: 34px;
+            margin: 18px 0;
+        }
+
+        .featured-guideline-content p {
+            color: #B9C5CD;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .featured-guideline-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0;
+        }
+
+        .featured-guideline-content ul li {
+            color: #F4F5F2;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .featured-guideline-content ul li i {
+            color: #D6B77A;
+        }
+
+        .guidelines-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .guideline-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(23,43,58,.07);
+            padding: 30px;
+        }
+
+        .guideline-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #172B3A;
+            color: #D6B77A;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .guideline-card > span {
+            color: #A1844E;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .guideline-card h3 {
+            color: #172B3A;
+            font-family: "Playfair Display", serif;
+            font-size: 22px;
+            margin: 12px 0;
+            line-height: 1.4;
+        }
+
+        .guideline-card p {
+            color: #657C8C;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .guideline-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0;
+        }
+
+        .guideline-card ul li {
+            color: #657C8C;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 7px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .guideline-card ul li i {
+            color: #A1844E;
+            font-size: 14px;
+            margin-top: 3px;
+        }
+
+        .do-dont-section {
+            background: #E7EDF0;
+            padding: 80px 8%;
+        }
+
+        .do-dont-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .do-box,
+        .dont-box {
+            background: #fff;
+            border-radius: 14px;
+            padding: 35px;
+        }
+
+        .do-box h3 {
+            color: #2E7D32;
+            font-family: "Playfair Display", serif;
+        }
+
+        .dont-box h3 {
+            color: #C62828;
+            font-family: "Playfair Display", serif;
+        }
+
+        .do-box ul,
+        .dont-box ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .do-box ul li,
+        .dont-box ul li {
+            display: flex;
+            gap: 10px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 12px;
+        }
+
+        .do-box ul li i {
+            color: #2E7D32;
+        }
+
+        .dont-box ul li i {
+            color: #C62828;
+        }
+
+        .checklist-section {
+            padding: 80px 8%;
+            background: #172B3A;
+            text-align: center;
+        }
+
+        .checklist-section h2 {
+            font-family: "Playfair Display", serif;
+            color: #F4F5F2;
+            font-size: clamp(30px, 4vw, 45px);
+        }
+
+        .checklist-section h2 span {
+            color: #D6B77A;
+        }
+
+        .checklist-section p {
+            color: #B9C5CD;
+            max-width: 650px;
+            margin: 15px auto 0;
+            line-height: 1.8;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            text-align: left;
+        }
+
+        .check-item {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .check-item i {
+            color: #D6B77A;
+            font-size: 24px;
+        }
+
+        .check-item h4 {
+            color: #fff;
+            font-size: 16px;
+            margin: 12px 0 8px;
+        }
+
+        .check-item p {
+            color: #B9C5CD;
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* ===================================
+           SHARED FOOTER - GALLERY STYLE
+        =================================== */
+
+        .main-footer {
+            background: #121D27;
+            color: #F4F5F2;
+            border-top: 2px solid var(--gold);
+            padding: 65px 6% 25px;
+        }
+
+        .footer-container {
+            max-width: 1440px;
+            margin: auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 45px;
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            display: inline-block;
+            color: #F4F5F2;
+            font-family: "Playfair Display", serif;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-tagline {
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            margin: 8px 0 17px;
+        }
+
+        .footer-about {
+            max-width: 300px;
+            color: #AAB4BE;
+            font-size: 12px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .footer-column h4 {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 5px 0 10px;
+        }
+
+        .footer-column a {
+            color: #AAB4BE;
+            font-size: 12px;
+            text-decoration: none;
+            transition: color .25s ease, padding .25s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-middle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 25px 0;
+            border-top: 1px solid rgba(255,255,255,.12);
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .footer-small-label {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .footer-middle p {
+            color: #AAB4BE;
+            font-size: 12px;
+            margin: 7px 0 0;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-socials a {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(214,183,122,.45);
+            border-radius: 50%;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .footer-socials a:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* ===================================
+           ANIMATIONS
+        =================================== */
+
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-100px);
+            animation: slideLeft 1.3s ease forwards;
+        }
+
+        @keyframes slideLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            animation: revealLeft linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        @keyframes revealLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            animation: revealRight linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        @keyframes revealRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            animation: revealUp linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @supports not (animation-timeline: view()) {
+            .reveal-left,
+            .reveal-right,
+            .reveal-up {
+                opacity: 1;
+                transform: none;
+                animation: none;
+            }
+        }
+
+        /* ===================================
+           RESPONSIVE
+        =================================== */
+
+        @media (max-width: 1100px) {
+            .header-container {
+                padding: 0 4%;
+            }
+
+            .navigation {
+                gap: 17px;
+            }
+
+            .logo-name {
+                font-size: 17px;
+            }
+
+            .footer-top {
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 1050px) {
+            .main-header {
+                height: 82px;
+            }
+
+            .main-header.header-scrolled {
+                height: 75px;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .navigation {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 82px);
+                overflow-y: auto;
+                padding: 15px 6% 25px;
+                display: none;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 0;
+                background: var(--navy);
+                border-top: 1px solid rgba(214,183,122,.3);
+                box-shadow: 0 15px 25px rgba(0,0,0,.2);
+            }
+
+            .navigation.navigation-open {
+                display: flex;
+            }
+
+            .nav-item {
+                width: 100%;
+                min-height: 48px;
+                height: auto;
+                justify-content: space-between;
+                border-bottom: 1px solid rgba(255,255,255,.08);
+            }
+
+            .nav-item::after {
+                display: none;
+            }
+
+            .nav-group {
+                height: auto;
+                display: block;
+            }
+
+            .mega-dropdown,
+            .small-dropdown {
+                position: static;
+                display: none;
+                width: 100%;
+                padding: 18px;
+                border-top: 1px solid var(--gold);
+                box-shadow: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition: none;
+            }
+
+            .nav-group.dropdown-open > .mega-dropdown {
+                display: block;
+            }
+
+            .explorer-button {
+                width: fit-content;
+                margin-top: 18px;
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .guidelines-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-guideline {
+                grid-template-columns: 1fr;
+            }
+
+            .checklist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .do-dont-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-container {
+                padding: 0 5%;
+            }
+
+            .logo-symbol {
+                width: 40px;
+                height: 37px;
+            }
+
+            .logo-name {
+                font-size: 16px;
+            }
+
+            .logo-tagline {
+                font-size: 7px;
+                letter-spacing: 1.8px;
+            }
+
+            .guidelines-hero {
+                min-height: 380px;
+                padding: 80px 7%;
+            }
+
+            .guidelines-section,
+            .do-dont-section {
+                padding: 60px 6%;
+            }
+
+            .guidelines-grid,
+            .checklist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-guideline-content {
+                padding: 28px;
+            }
+
+            .featured-guideline-image {
+                min-height: 260px;
+            }
+
+            .checklist-section {
+                padding: 65px 6%;
+            }
+
+            .do-box,
+            .dont-box {
+                padding: 25px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px 20px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-middle {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .main-footer {
+                padding: 50px 7% 25px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+        }
+        /* ===================================
+   PREMIUM FLOATING MOUNTAIN CLOCK
+=================================== */
+
+.mountain-clock {
+    position: fixed;
+    left: 25px;
+    bottom: 25px;
+    z-index: 9990;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.mountain-clock-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 17px;
+
+    background: rgba(12, 23, 32, .95);
+    color: #F4F5F2;
+
+    border: 1px solid rgba(214, 183, 122, .35);
+    border-radius: 50px;
+
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+
+    transition: .3s ease;
+}
+
+.mountain-clock-toggle:hover {
+    border-color: #D6B77A;
+    transform: translateY(-2px);
+}
+
+.mountain-clock-toggle > i:first-child {
+    color: #D6B77A;
+    font-size: 17px;
+}
+
+#clockMiniTime {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-arrow {
+    color: #D6B77A;
+    font-size: 11px;
+    transition: transform .3s ease;
+}
+
+.mountain-clock.clock-open .clock-arrow {
+    transform: rotate(180deg);
+}
+
+.mountain-clock-panel {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+
+    width: 270px;
+    padding: 22px;
+
+    background: #0C1720;
+    color: #F4F5F2;
+
+    border: 1px solid rgba(214, 183, 122, .3);
+    border-radius: 18px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: .3s ease;
+}
+
+.mountain-clock.clock-open .mountain-clock-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.clock-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #D6B77A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.clock-panel-heading i {
+    font-size: 18px;
+}
+
+.clock-full-date {
+    margin-top: 18px;
+    color: #AAB4BE;
+    font-size: 12px;
+}
+
+.clock-full-time {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-label {
+    margin-top: 8px;
+    color: #D6B77A;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+
+    .mountain-clock {
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .mountain-clock-toggle {
+        padding: 11px 14px;
+        gap: 9px;
+    }
+
+    .mountain-clock-panel {
+        width: 250px;
+    }
+}
+    </style>
+</head>
+
+<body class="guidelines-page">
+
+<!-- ===================================
+     MAIN HEADER
+=================================== -->
+
+<header class="main-header" id="mainHeader">
+    <div class="header-container">
+
+        <a href="index.html" class="brand-logo">
+            <div class="logo-symbol">
+                <svg viewBox="0 0 70 55" fill="none">
+                    <path d="M3 49L25 8L39 33L48 19L67 49H3Z"
+                          stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M17 23L25 8L34 25L27 20L23 25Z" fill="currentColor"/>
+                    <path d="M42 28L48 19L56 33L49 29L46 33Z" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <div class="logo-content">
+                <span class="logo-name">ALPINE <b>ASCENTS</b></span>
+                <span class="logo-tagline">EXPLORE BEYOND LIMITS</span>
+            </div>
+        </a>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html" class="nav-item">Home</a>
+
+            <!-- EXPLORE -->
+            <div class="nav-group">
+                <button class="nav-item dropdown-trigger" type="button">
+                    Explore <i class="bi bi-chevron-down"></i>
+                </button>
+
+                <div class="mega-dropdown">
+                    <div class="dropdown-heading">
+                        <span>THE WORLD OF MOUNTAINEERING</span>
+                        <p>Learn about the art of climbing.</p>
+                    </div>
+
+                    <div class="dropdown-links">
+                           <a href="mountain-explorer.html">
+                            <i class="bi bi-info-circle"></i>
+                            <span>Mountain Explore</span>
+                        </a>
+                        <a href="history.html"><i class="bi bi-clock-history"></i><span>History of Mountaineering</span></a>
+                        <a href="types.html"><i class="bi bi-signpost-split"></i><span>Types of Mountaineering</span></a>
+                        <a href="techniques.html"><i class="bi bi-compass"></i><span>Mountaineering Techniques</span></a>
+                        <a href="sheltering.html"><i class="bi bi-house"></i><span>Sheltering</span></a>
+                        <a href="hazards.html"><i class="bi bi-exclamation-triangle"></i><span>Mountaineering Hazards</span></a>
+                        <a href="records.html"><i class="bi bi-trophy"></i><span>Mountaineering Records</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DISCOVER -->
+            <div class="nav-group">
+                <button class="nav-item dropdown-trigger" type="button">
+                    Discover <i class="bi bi-chevron-down"></i>
+                </button>
+
+                <div class="mega-dropdown small-dropdown">
+                    <div class="dropdown-heading">
+                        <span>INSPIRATION & COMMUNITY</span>
+                        <p>Discover people and achievements.</p>
+                    </div>
+
+                    <div class="dropdown-links">
+                        <a href="organizations.html"><i class="bi bi-globe2"></i><span>Organizations & Clubs</span></a>
+                        <a href="success-stories.html"><i class="bi bi-award"></i><span>Success Stories</span></a>
+                        <a href="about.html"><i class="bi bi-info-circle"></i><span>About Us</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESOURCES -->
+            <div class="nav-group">
+                <button class="nav-item dropdown-trigger" type="button">
+                    Resources <i class="bi bi-chevron-down"></i>
+                </button>
+
+                <div class="mega-dropdown small-dropdown">
+                    <div class="dropdown-heading">
+                        <span>EXPLORE MORE</span>
+                        <p>Knowledge, media and guidance.</p>
+                    </div>
+
+                    <div class="dropdown-links">
+                        <a href="gallerypage.html"><i class="bi bi-images"></i><span>Gallery</span></a>
+                        <a href="developments.html"><i class="bi bi-newspaper"></i><span>Latest Developments</span></a>
+                        <a href="guidelines.html"><i class="bi bi-journal-check"></i><span>General Guidelines</span></a>
+                        <a href="accessories.html"><i class="bi bi-backpack"></i><span>Accessories</span></a>
+                        <a href="feedback.html"><i class="bi bi-chat-square-text"></i><span>Feedback</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTACT -->
+            <a href="contact.html" class="explorer-button">
+                <span>CONTACT</span>
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+
+        </nav>
+
+        <button class="mobile-toggle" id="mobileToggle"
+                aria-label="Open navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="guidelines-hero">
+    <div class="guidelines-hero-content">
+        <span class="guidelines-label">SAFETY • RESPONSIBILITY • RESPECT</span>
+        <h1 class="slide-left">General <span>Guidelines</span> for Every Climber</h1>
+        <p class="slide-left" style="animation-delay: 0.3s;">Mountaineering is beautiful, but it demands discipline. Follow these simple guidelines to stay safe, protect nature, and enjoy every climb with confidence.</p>
+    </div>
+</section>
+
+<!-- MAIN GUIDELINES -->
+<section class="guidelines-section">
+    <div class="guidelines-container">
+
+        <div class="guidelines-heading reveal-left">
+            <span>BEFORE YOU START CLIMBING</span>
+            <h2>Rules That <span>Protect You</span></h2>
+            <p>Good climbers are not just strong, they are prepared, patient and responsible. These guidelines will help you on every mountain.</p>
+        </div>
+
+        <article class="featured-guideline reveal-left">
+            <div class="featured-guideline-image">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=1000" alt="Group of mountaineers walking">
+            </div>
+
+            <div class="featured-guideline-content">
+                <span>GOLDEN RULE</span>
+                <h2>Never Climb Alone, Never Rush The Mountain</h2>
+                <p>The mountain will always be there. Your safety comes first. Always climb with a team, tell someone your plan, and turn back if the weather changes.</p>
+                <ul>
+                    <li><i class="bi bi-check-circle-fill"></i> Always inform family or base camp about your route</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Check weather forecast before every climb</li>
+                    <li><i class="bi bi-check-circle-fill"></i> If you feel sick or tired, stop and rest</li>
+                </ul>
+            </div>
+        </article>
+
+        <div class="guidelines-grid">
+
+            <article class="guideline-card reveal-left">
+                <div class="guideline-icon"><i class="bi bi-heart-pulse"></i></div>
+                <span>01 • HEALTH & FITNESS</span>
+                <h3>Prepare Your Body</h3>
+                <p>Mountaineering needs stamina, strength and good breathing.</p>
+                <ul>
+                    <li><i class="bi bi-check2"></i> Do regular walking, running and stretching</li>
+                    <li><i class="bi bi-check2"></i> Drink enough water, avoid dehydration</li>
+                    <li><i class="bi bi-check2"></i> Learn symptoms of altitude sickness</li>
+                </ul>
+            </article>
+
+            <article class="guideline-card reveal-right">
+                <div class="guideline-icon"><i class="bi bi-backpack"></i></div>
+                <span>02 • EQUIPMENT</span>
+                <h3>Pack Smart, Pack Light</h3>
+                <p>Right equipment can save your life in bad weather.</p>
+                <ul>
+                    <li><i class="bi bi-check2"></i> Helmet, harness, proper shoes are must</li>
+                    <li><i class="bi bi-check2"></i> Carry first-aid kit, torch and extra food</li>
+                    <li><i class="bi bi-check2"></i> Check all equipment before leaving</li>
+                </ul>
+            </article>
+
+            <article class="guideline-card reveal-left">
+                <div class="guideline-icon"><i class="bi bi-cloud-sun"></i></div>
+                <span>03 • WEATHER</span>
+                <h3>Respect The Weather</h3>
+                <p>Mountain weather can change in minutes. Never ignore warnings.</p>
+                <ul>
+                    <li><i class="bi bi-check2"></i> Start early, return before dark</li>
+                    <li><i class="bi bi-check2"></i> Stop if storm, lightning or heavy snow starts</li>
+                    <li><i class="bi bi-check2"></i> Always carry rain and wind protection</li>
+                </ul>
+            </article>
+
+            <article class="guideline-card reveal-right">
+                <div class="guideline-icon"><i class="bi bi-people"></i></div>
+                <span>04 • TEAMWORK</span>
+                <h3>Climb Together</h3>
+                <p>No one reaches the top alone. Help each other.</p>
+                <ul>
+                    <li><i class="bi bi-check2"></i> Stay with your group, never go alone</li>
+                    <li><i class="bi bi-check2"></i> Follow your guide and leader</li>
+                    <li><i class="bi bi-check2"></i> Help slow or tired members</li>
+                </ul>
+            </article>
+
+            <article class="guideline-card reveal-left">
+                <div class="guideline-icon"><i class="bi bi-tree"></i></div>
+                <span>05 • ENVIRONMENT</span>
+                <h3>Protect The Mountains</h3>
+                <p>Leave only footprints, take only memories.</p>
+                <ul>
+                    <li><i class="bi bi-check2"></i> Do not throw plastic or food waste</li>
+                    <li><i class="bi bi-check2"></i> Do not damage plants or disturb animals</li>
+                    <li><i class="bi bi-check2"></i> Use marked trails only</li>
+                </ul>
+            </article>
+
+            <article class="guideline-card reveal-right">
+                <div class="guideline-icon"><i class="bi bi-shield-check"></i></div>
+                <span>06 • SAFETY</span>
+                <h3>Know Your Limits</h3>
+                <p>Turning back is not failure, it is wisdom.</p>
+                <ul>
+                    <li><i class="bi bi-check2"></i> Do not climb beyond your skill level</li>
+                    <li><i class="bi bi-check2"></i> Always wear helmet on rocky routes</li>
+                    <li><i class="bi bi-check2"></i> Keep emergency numbers with you</li>
+                </ul>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- DO & DONT -->
+<section class="do-dont-section">
+    <div class="guidelines-container">
+
+        <div class="guidelines-heading reveal-left">
+            <span>QUICK REMINDER</span>
+            <h2>Do's <span>& Don'ts</span></h2>
+        </div>
+
+        <div class="do-dont-grid">
+            <div class="do-box reveal-left">
+                <h3><i class="bi bi-check-circle"></i> Always Do</h3>
+                <ul>
+                    <li><i class="bi bi-check-circle-fill"></i> Acclimatize slowly to high altitude</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Carry enough water and high-energy food</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Respect local culture and guides</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Keep your phone charged and in waterproof cover</li>
+                </ul>
+            </div>
+
+            <div class="dont-box reveal-right">
+                <h3><i class="bi bi-x-circle"></i> Never Do</h3>
+                <ul>
+                    <li><i class="bi bi-x-circle-fill"></i> Never climb without proper training</li>
+                    <li><i class="bi bi-x-circle-fill"></i> Never litter on the mountain</li>
+                    <li><i class="bi bi-x-circle-fill"></i> Never ignore altitude sickness symptoms</li>
+                    <li><i class="bi bi-x-circle-fill"></i> Never take unnecessary risks for photos</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="checklist-section">
+    <div class="guidelines-container">
+
+        <div class="reveal-up">
+            <h2>Before You Go, <span>Check This</span></h2>
+            <p>A quick checklist that every climber should follow before starting any expedition.</p>
+        </div>
+
+        <div class="checklist-grid">
+            <div class="check-item reveal-left">
+                <i class="bi bi-clipboard-check"></i>
+                <h4>1. Plan Ready?</h4>
+                <p>Route, timing, weather and emergency plan is ready.</p>
+            </div>
+
+            <div class="check-item reveal-right">
+                <i class="bi bi-backpack"></i>
+                <h4>2. Bag Packed?</h4>
+                <p>All equipment, food, water and first-aid is packed.</p>
+            </div>
+
+            <div class="check-item reveal-left">
+                <i class="bi bi-people"></i>
+                <h4>3. Team Ready?</h4>
+                <p>Everyone knows the plan and stays together.</p>
+            </div>
+
+            <div class="check-item reveal-right">
+                <i class="bi bi-heart-pulse"></i>
+                <h4>4. Health OK?</h4>
+                <p>You are fit, rested and feeling healthy.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================================
+     SHARED FOOTER
+=================================== -->
+
+<footer class="main-footer">
+    <div class="footer-container">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">ALPINE <span>ASCENTS</span></a>
+                <p class="footer-tagline">EXPLORE BEYOND LIMITS</p>
+                <p class="footer-about">Discover the fascinating world of mountaineering. Explore legendary peaks and learn about mountain adventures.</p>
+            </div>
+
+            <div class="footer-column">
+                <h4>EXPLORE</h4>
+                <a href="index.html">Home</a>
+                <a href="history.html">History of Mountaineering</a>
+                <a href="types.html">Types of Mountaineering</a>
+                <a href="techniques.html">Climbing Techniques</a>
+                <a href="records.html">Mountaineering Records</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>DISCOVER</h4>
+                <a href="sheltering.html">Sheltering</a>
+                <a href="hazards.html">Mountain Hazards</a>
+                <a href="organizations.html">Organizations & Clubs</a>
+                <a href="success-stories.html">Success Stories</a>
+                <a href="about.html">About Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>RESOURCES</h4>
+                <a href="gallerypage.html">Mountain Gallery</a>
+                <a href="developments.html">Latest Developments</a>
+                <a href="guidelines.html">General Guidelines</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-middle">
+            <div>
+                <span class="footer-small-label">FOLLOW THE JOURNEY</span>
+                <p>Explore. Discover. Reach Beyond.</p>
+            </div>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="YouTube">YT</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+<!-- FLOATING MOUNTAIN CLOCK -->
+<div class="mountain-clock" id="mountainClock">
+
+    <button class="mountain-clock-toggle" id="clockToggle">
+        <i class="bi bi-mountain"></i>
+        <span id="clockMiniTime">00:00</span>
+        <i class="bi bi-chevron-up clock-arrow" id="clockArrow"></i>
+    </button>
+
+    <div class="mountain-clock-panel" id="clockPanel">
+
+        <div class="clock-panel-heading">
+            <span>ALPINE ASCENTS</span>
+            <i class="bi bi-compass"></i>
+        </div>
+
+        <div class="clock-full-date" id="clockFullDate">
+            Loading date...
+        </div>
+
+        <div class="clock-full-time" id="clockFullTime">
+            00:00:00
+        </div>
+
+        
+
+    </div>
+
+</div>
+<!-- ===================================
+     JAVASCRIPT
+=================================== -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        const header = $("#mainHeader");
+        const navigation = $("#navigation");
+        const mobileToggle = $("#mobileToggle");
+
+        // MOBILE NAVIGATION
+        mobileToggle.on("click", function () {
+            navigation.toggleClass("navigation-open");
+
+            const opened = navigation.hasClass("navigation-open");
+
+            $(this).toggleClass("toggle-active", opened);
+            $(this).attr("aria-expanded", opened);
+        });
+
+        // DROPDOWN TOGGLE
+        $(".dropdown-trigger").on("click", function (event) {
+            event.stopPropagation();
+
+            const currentGroup = $(this).closest(".nav-group");
+
+            $(".nav-group").not(currentGroup).removeClass("dropdown-open");
+
+            currentGroup.toggleClass("dropdown-open");
+        });
+
+        // CLOSE DROPDOWN ON OUTSIDE CLICK
+        $(document).on("click", function (event) {
+            if (!$(event.target).closest(".nav-group").length) {
+                $(".nav-group").removeClass("dropdown-open");
+            }
+        });
+
+        // HEADER SCROLL EFFECT
+        function updateHeader() {
+            header.toggleClass("header-scrolled", $(window).scrollTop() > 35);
+        }
+
+        updateHeader();
+
+        $(window).on("scroll", updateHeader);
+
+        // RESET MOBILE MENU ON DESKTOP
+        $(window).on("resize", function () {
+            if (window.innerWidth > 1050) {
+                navigation.removeClass("navigation-open");
+                mobileToggle.removeClass("toggle-active");
+                mobileToggle.attr("aria-expanded", "false");
+                $(".nav-group").removeClass("dropdown-open");
+            }
+        });
+
+    });
+</script>
+
+<!-- =========================================
+     ALPINE ASCENTS - PREMIUM SCROLL CONTROL
+========================================= -->
+
+<style>
+
+/* SCROLL ARROW */
+
+.scroll-arrow {
+    position: fixed;
+    right: 34px;
+    bottom: 34px;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(11, 17, 24, 0.78);
+    color: #D6B77A;
+
+    border: 1px solid rgba(214, 183, 122, 0.65);
+    border-radius: 50%;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    font-size: 19px;
+    cursor: pointer;
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(12px);
+
+    box-shadow:
+        0 5px 22px rgba(0, 0, 0, 0.22),
+        inset 0 0 12px rgba(214, 183, 122, 0.035);
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+
+/* OUTER RING */
+
+.scroll-arrow::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+
+    border: 1px solid rgba(214, 183, 122, 0.16);
+    border-radius: 50%;
+
+    transition: all 0.4s ease;
+}
+
+
+/* SHOW ARROW */
+
+.scroll-arrow.show-scroll-top,
+.scroll-arrow.show-scroll-down {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+
+/* HOVER */
+
+.scroll-arrow:hover {
+    background: #D6B77A;
+    color: #0B1118;
+    border-color: #D6B77A;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        0 0 22px rgba(214, 183, 122, 0.18);
+}
+
+.scroll-arrow:hover::before {
+    inset: -8px;
+    border-color: rgba(214, 183, 122, 0.35);
+}
+
+
+/* ICON MOVEMENT */
+
+.scroll-arrow i {
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.scroll-arrow:hover i {
+    transform: translateY(2px);
+}
+
+
+/* KEYBOARD FOCUS */
+
+.scroll-arrow:focus-visible {
+    outline: 2px solid #D6B77A;
+    outline-offset: 5px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+    .scroll-arrow {
+        width: 46px;
+        height: 46px;
+        right: 19px;
+        bottom: 20px;
+        font-size: 17px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-arrow,
+    .scroll-arrow::before,
+    .scroll-arrow i {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   PREMIUM GOLD SCROLLBAR
+========================================= */
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #D6B77A #172B3A;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #172B3A;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #E8D19B 0%,
+        #D6B77A 50%,
+        #A98A50 100%
+    );
+
+    border-radius: 20px;
+    border: 1px solid #172B3A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #F0D69B;
+}
+
+/* MOBILE DOWN ARROW - POSITION FIX */
+@media screen and (max-width: 576px) {
+
+    #scrollArrow.show-scroll-down {
+        position: fixed !important;
+       right: 40px !important;
+bottom: 60px !important;
+        left: auto !important;
+        top: auto !important;
+        margin: 0 !important;
+        transform: none !important;
+        z-index: 99999 !important;
+    }
+
+}
+
+</style>
+
+
+<!-- =========================================
+     FLOATING SCROLL ARROW
+========================================= -->
+
+<button
+    id="scrollArrow"
+    class="scroll-arrow"
+    type="button"
+    aria-label="Scroll to bottom"
+    title="Scroll to bottom">
+
+    <i class="bi bi-arrow-down"></i>
+
+</button>
+
+
+<!-- =========================================
+     SCROLL ARROW JAVASCRIPT
+========================================= -->
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    const scrollArrow = document.getElementById("scrollArrow");
+
+    if (!scrollArrow) return;
+
+    const arrowIcon = scrollArrow.querySelector("i");
+
+    if (!arrowIcon) return;
+
+
+    // UPDATE ARROW POSITION
+
+    function updateScrollArrow() {
+
+        const scrollPosition = window.scrollY;
+
+        const documentHeight =
+            document.documentElement.scrollHeight;
+
+        const windowHeight = window.innerHeight;
+
+        const maxScroll = Math.max(
+            0,
+            documentHeight - windowHeight
+        );
+
+        const isAtTop = scrollPosition <= 5;
+
+        const isAtBottom =
+            scrollPosition >= maxScroll - 5;
+
+        scrollArrow.classList.remove(
+            "show-scroll-top",
+            "show-scroll-down"
+        );
+
+
+        // TOP: SHOW DOWN ARROW
+
+        if (isAtTop && maxScroll > 5) {
+
+            arrowIcon.className = "bi bi-arrow-down";
+
+            scrollArrow.setAttribute(
+                "aria-label",
+                "Scroll to bottom"
+            );
+
+            scrollArrow.setAttribute(
+                "title",
+                "Scroll to bottom"
+            );
+
+            scrollArrow.classList.add(
+                "show-scroll-down"
+            );
+
+        }
+
+
+        // BOTTOM: SHOW UP ARROW
+
+        else if (isAtBottom && maxScroll > 5) {
+
+            arrowIcon.className = "bi bi-arrow-up";
+
+            scrollArrow.setAttribute(
+                "aria-label",
+                "Scroll to top"
+            );
+
+            scrollArrow.setAttribute(
+                "title",
+                "Scroll to top"
+            );
+
+            scrollArrow.classList.add(
+                "show-scroll-top"
+            );
+
+        }
+
+    }
+
+
+    // ARROW CLICK
+
+    scrollArrow.addEventListener("click", function () {
+
+        const maxScroll =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const isAtTop = window.scrollY <= 5;
+
+        window.scrollTo({
+            top: isAtTop ? maxScroll : 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+    // SCROLL EVENT
+
+    window.addEventListener(
+        "scroll",
+        updateScrollArrow,
+        { passive: true }
+    );
+
+
+    // RESIZE EVENT
+
+    window.addEventListener(
+        "resize",
+        updateScrollArrow
+    );
+
+
+    // INITIAL CHECK
+
+    updateScrollArrow();
+
+})();
+
+</script>
+
+<script>
+(function () {
+
+    const clock = document.getElementById("mountainClock");
+    const toggle = document.getElementById("clockToggle");
+
+    const miniTime = document.getElementById("clockMiniTime");
+    const fullTime = document.getElementById("clockFullTime");
+    const fullDate = document.getElementById("clockFullDate");
+
+    if (!clock || !toggle || !miniTime || !fullTime || !fullDate) return;
+
+    toggle.addEventListener("click", function () {
+        clock.classList.toggle("clock-open");
+    });
+
+    function updateClock() {
+
+        const now = new Date();
+
+        miniTime.textContent = now.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        fullTime.textContent = now.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+        });
+
+        fullDate.textContent = now.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+})();
+</script>
+</body>
+</html>

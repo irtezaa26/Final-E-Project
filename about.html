@@ -1,0 +1,2673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alpine Ascents | About Us</title>
+    <meta name="description" content="Discover the story, mission and values behind Alpine Ascents. Explore our passion for mountaineering and the great outdoors.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #172B3A;
+            --dark: #121D27;
+            --deep: #0C1720;
+            --gold: #C9A96E;
+            --gold-light: #D6B77A;
+            --glacier: #A8D5E5;
+            --white: #F4F5F2;
+            --muted: #AAB4BE;
+            --border: rgba(201,169,110,.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #D6B77A #172B3A;
+        }
+
+        body {
+            background: var(--deep);
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===================================
+           MAIN HEADER
+        =================================== */
+
+        .main-header {
+            width: 100%;
+            height: 92px;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: var(--navy);
+            border-bottom: 1px solid var(--border);
+            transition: all .35s ease;
+        }
+
+        .main-header.header-scrolled {
+            height: 80px;
+            background: rgba(23,43,58,.85);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 30px rgba(0,0,0,.3);
+        }
+
+        .header-container {
+            max-width: 1500px;
+            width: 90%;
+            height: 100%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* LOGO */
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-shrink: 0;
+        }
+
+        .logo-symbol {
+            width: 48px;
+            height: 48px;
+            color: var(--gold);
+            transition: transform .4s ease;
+        }
+
+        .brand-logo:hover .logo-symbol {
+            transform: translateY(-3px);
+        }
+
+        .logo-symbol svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .logo-name {
+            color: #F4F5F2;
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .logo-name b {
+            color: var(--gold);
+        }
+
+        .logo-tagline {
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-item {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: none;
+            background: none;
+            color: #F4F5F2;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color .3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--gold);
+        }
+
+        .nav-item::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -11px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width .3s ease;
+        }
+
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            width: 100%;
+        }
+
+        .dropdown-trigger i {
+            font-size: 10px;
+            transition: transform .3s ease;
+        }
+
+        .nav-group.dropdown-open .dropdown-trigger i {
+            transform: rotate(180deg);
+        }
+
+        /* DROPDOWNS */
+
+        .nav-group {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .mega-dropdown {
+            position: absolute;
+            top: calc(100% - 3px);
+            left: -25px;
+            width: 330px;
+            padding: 23px;
+            background: #172B3A;
+            border: 1px solid rgba(201,169,110,.25);
+            border-top: 2px solid var(--gold);
+            box-shadow: 0 18px 45px rgba(0,0,0,.4);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(12px);
+            transition: all .3s ease;
+        }
+
+        .nav-group:hover .mega-dropdown,
+        .nav-group.dropdown-open .mega-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .small-dropdown {
+            width: 300px;
+        }
+
+        .dropdown-heading {
+            padding-bottom: 17px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(168,213,229,.13);
+        }
+
+        .dropdown-heading span {
+            display: block;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .dropdown-heading p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .dropdown-links {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .dropdown-links a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 10px;
+            color: #D1D9DF;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 3px;
+            transition: all .25s ease;
+        }
+
+        .dropdown-links a i {
+            color: var(--glacier);
+            font-size: 15px;
+            width: 18px;
+        }
+
+        .dropdown-links a:hover {
+            color: var(--gold);
+            background: rgba(201,169,110,.08);
+            padding-left: 17px;
+        }
+
+        .dropdown-links a:hover i {
+            color: var(--gold);
+        }
+
+        /* CONTACT BUTTON */
+
+        .explorer-button {
+            height: 43px;
+            border-radius: 5px;
+            padding: 0 17px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            background: var(--gold);
+            color: #111820;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border: 1px solid var(--gold);
+            transition: all .3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .explorer-button:hover {
+            background: transparent;
+            color: var(--glacier);
+            border-color: var(--glacier);
+        }
+
+        .explorer-button i {
+            font-size: 15px;
+            transition: transform .3s ease;
+        }
+
+        .explorer-button:hover i {
+            transform: translate(3px,-3px);
+        }
+
+        /* MOBILE BUTTON */
+
+        .mobile-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            background: transparent;
+            border: 1px solid rgba(201,169,110,.4);
+            border-radius: 3px;
+            cursor: pointer;
+            padding: 10px;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+            transition: all .3s ease;
+        }
+
+        .mobile-toggle.toggle-active span:first-child {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .mobile-toggle.toggle-active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.toggle-active span:last-child {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ===================================
+           HERO
+        =================================== */
+
+        .about-hero {
+            min-height: 590px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(8,19,28,.92), rgba(8,19,28,.55), rgba(8,19,28,.15)),
+                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85") center 48% / cover no-repeat;
+        }
+
+        .about-hero::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 180px;
+            background: linear-gradient(transparent,var(--deep));
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            padding: 100px 8% 125px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .hero-eyebrow::before {
+            content: "";
+            height: 1px;
+            width: 40px;
+            background: var(--gold);
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(48px,6.5vw,82px);
+            line-height: 1.13;
+            max-width: 780px;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            max-width: 550px;
+            color: #D0D9DF;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 35px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 16px 25px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            color: var(--navy);
+            background: var(--gold-light);
+            transform: translateY(-3px);
+        }
+
+        /* INTRO STRIP */
+
+        .about-strip {
+            max-width: 1150px;
+            padding: 0 20px;
+            margin: -40px auto 0;
+            position: relative;
+            z-index: 5;
+        }
+
+        .strip-inner {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            background: #192F40;
+            border: 1px solid var(--border);
+        }
+
+        .strip-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 17px;
+            padding: 27px 15px;
+            border-right: 1px solid var(--border);
+        }
+
+        .strip-item:last-child {
+            border-right: none;
+        }
+
+        .strip-item i {
+            color: var(--gold);
+            font-size: 25px;
+        }
+
+        .strip-item strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .strip-item span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* COMMON SECTION HEADING */
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(32px,4vw,48px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* OUR STORY */
+
+        .story-section {
+            padding: 125px 7% 110px;
+        }
+
+        .story-container {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 85px;
+        }
+
+        .story-images {
+            position: relative;
+            min-height: 540px;
+        }
+
+        .story-main-image {
+            width: 82%;
+            height: 465px;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: 1px solid var(--border);
+        }
+
+        .story-small-image {
+            position: absolute;
+            width: 48%;
+            height: 245px;
+            object-fit: cover;
+            right: 0;
+            bottom: 0;
+            border: 7px solid var(--deep);
+        }
+
+        .story-image-label {
+            position: absolute;
+            left: 0;
+            bottom: 10px;
+            padding: 18px 24px;
+            background: var(--gold);
+            color: var(--navy);
+            z-index: 2;
+        }
+
+        .story-image-label strong {
+            display: block;
+            font-family: 'Playfair Display',serif;
+            font-size: 24px;
+        }
+
+        .story-image-label span {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .story-content .eyebrow {
+            text-align: left;
+        }
+
+        .story-content h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(34px,4vw,49px);
+            line-height: 1.25;
+            margin-bottom: 25px;
+        }
+
+        .story-content h2 span {
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .story-content p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 19px;
+        }
+
+        .story-divider {
+            width: 65px;
+            height: 2px;
+            background: var(--gold);
+            margin: 28px 0;
+        }
+
+        .story-quote {
+            border-left: 2px solid var(--gold);
+            padding: 5px 0 5px 20px;
+            color: var(--gold-light);
+            font-family: 'Playfair Display',serif;
+            font-size: 19px;
+            font-style: italic;
+        }
+
+        /* MISSION & VISION */
+
+        .mission-section {
+            padding: 105px 7%;
+            background: #142735;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mission-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .mission-card {
+            padding: 48px 42px;
+            background: #192F40;
+            border: 1px solid var(--border);
+            transition: .35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::after {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border: 1px solid rgba(201,169,110,.12);
+            border-radius: 50%;
+            right: -70px;
+            bottom: -80px;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(201,169,110,.55);
+        }
+
+        .mission-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            color: var(--gold);
+            font-size: 25px;
+            margin-bottom: 27px;
+        }
+
+        .mission-card h3 {
+            font-family: 'Playfair Display',serif;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .mission-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+            margin: 0;
+            max-width: 450px;
+        }
+
+        /* EXPERIENCE BANNER */
+
+        .experience-section {
+            min-height: 470px;
+            padding: 90px 7%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(rgba(8,20,29,.78),rgba(8,20,29,.88)),
+                url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1800&q=85") center / cover fixed;
+            text-align: center;
+        }
+
+        .experience-content {
+            max-width: 780px;
+            margin: auto;
+        }
+
+        .experience-content .eyebrow {
+            color: var(--gold-light);
+        }
+
+        .experience-content h2 {
+            font-family: 'Playfair Display',serif;
+            font-size: clamp(36px,5vw,58px);
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .experience-content h2 span {
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .experience-content p {
+            color: #D2DBE0;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        /* WHY CHOOSE US */
+
+        .choose-section {
+            padding: 115px 7%;
+        }
+
+        .choose-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 24px;
+        }
+
+        .choose-card {
+            padding: 32px;
+            background: #142735;
+            border: 1px solid var(--border);
+            transition: .3s;
+        }
+
+        .choose-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+        }
+
+        .choose-number {
+            color: var(--gold);
+            font-family: 'Playfair Display',serif;
+            font-size: 37px;
+            margin-bottom: 20px;
+        }
+
+        .choose-card h3 {
+            font-family: 'Playfair Display',serif;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .choose-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        /* ===================================
+           FOOTER
+        =================================== */
+
+        .main-footer {
+            background: #121D27;
+            padding: 75px 8% 25px;
+            border-top: 1px solid rgba(201,169,110,.4);
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr .8fr;
+            gap: 55px;
+            padding-bottom: 65px;
+        }
+
+        .footer-logo {
+            display: inline-block;
+            color: #F4F5F2;
+            font-family: 'Playfair Display',serif;
+            font-size: 25px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo span {
+            color: #C9A96E;
+        }
+
+        .footer-tagline {
+            color: #A8D5E5;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-top: 8px;
+        }
+
+        .footer-about {
+            max-width: 310px;
+            color: #AAB4BE;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-top: 22px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-column h4 {
+            color: #C9A96E;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #AAB4BE;
+            font-size: 12px;
+            transition: .3s ease;
+        }
+
+        .footer-column a:hover {
+            color: #C9A96E;
+            transform: translateX(5px);
+        }
+
+        .footer-middle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 28px 0;
+            border-top: 1px solid rgba(201,169,110,.2);
+            border-bottom: 1px solid rgba(201,169,110,.2);
+        }
+
+        .footer-small-label {
+            color: #C9A96E;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .footer-middle p {
+            color: #F4F5F2;
+            font-family: 'Playfair Display',serif;
+            font-size: 19px;
+            margin-top: 8px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 38px;
+            height: 38px;
+            color: #C9A96E;
+            border: 1px solid rgba(201,169,110,.5);
+            font-size: 10px;
+            font-weight: 600;
+            transition: .3s ease;
+        }
+
+        .footer-socials a:hover {
+            background: #C9A96E;
+            color: #0B1118;
+        }
+
+        /* ===================================
+           REVEAL ANIMATION
+        =================================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .7s ease,transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===================================
+           RESPONSIVE DESIGN
+        =================================== */
+
+        @media (max-width: 1350px) {
+            .navigation {
+                gap: 17px;
+            }
+
+            .nav-item {
+                font-size: 11px;
+            }
+
+            .logo-name {
+                font-size: 19px;
+            }
+
+            .logo-tagline {
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (max-width: 1150px) {
+            .header-container {
+                width: 92%;
+            }
+
+            .navigation {
+                gap: 13px;
+            }
+
+            .nav-item {
+                font-size: 10px;
+            }
+
+            .explorer-button {
+                padding: 0 12px;
+                font-size: 10px;
+            }
+
+            .logo-symbol {
+                width: 42px;
+                height: 42px;
+            }
+
+            .logo-name {
+                font-size: 17px;
+            }
+        }
+
+        /* MOBILE NAVIGATION */
+
+        @media (max-width: 1050px) {
+
+            .main-header {
+                height: 82px;
+            }
+
+            .main-header.header-scrolled {
+                height: 75px;
+            }
+
+            .header-container {
+                width: 90%;
+                padding: 0;
+            }
+
+            .mobile-toggle {
+                display: flex;
+                position: relative;
+                z-index: 10001;
+            }
+
+            .navigation {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 82px);
+                overflow-y: auto;
+                padding: 22px 5% 30px;
+                background: #172B3A;
+                border-bottom: 1px solid rgba(201,169,110,.35);
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translateY(-10px);
+                transition: opacity .3s ease,transform .3s ease,visibility .3s ease;
+            }
+
+            .navigation.navigation-open {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+
+            .navigation > .nav-item {
+                width: 100%;
+                padding: 15px 5px;
+                font-size: 13px;
+                border-bottom: 1px solid rgba(168,213,229,.1);
+            }
+
+            .nav-group {
+                width: 100%;
+                height: auto;
+                display: block;
+                border-bottom: 1px solid rgba(168,213,229,.1);
+            }
+
+            .nav-group .dropdown-trigger {
+                width: 100%;
+                justify-content: space-between;
+                padding: 15px 5px;
+                font-size: 13px;
+            }
+
+            .nav-item::after {
+                display: none;
+            }
+
+            .mega-dropdown,
+            .small-dropdown {
+                position: static;
+                width: 100%;
+                padding: 0 12px;
+                border: none;
+                border-top: 1px solid rgba(201,169,110,.2);
+                box-shadow: none;
+                background: rgba(11,17,24,.35);
+                display: none;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition: none;
+            }
+
+            .nav-group:hover .mega-dropdown {
+                display: none;
+            }
+
+            .nav-group.dropdown-open .mega-dropdown {
+                display: block;
+            }
+
+            .dropdown-heading {
+                padding: 15px 5px 12px;
+            }
+
+            .dropdown-links {
+                padding-bottom: 12px;
+            }
+
+            .dropdown-links a {
+                padding: 11px 8px;
+                font-size: 12px;
+            }
+
+            .explorer-button {
+                width: 100%;
+                height: 46px;
+                margin-top: 18px;
+            }
+
+            .story-container {
+                gap: 45px;
+            }
+
+            .footer-top {
+                gap: 30px;
+            }
+        }
+
+        /* TABLET */
+
+        @media (max-width: 767px) {
+
+            .about-hero {
+                min-height: 490px;
+                background-position: 58% center;
+            }
+
+            .hero-content {
+                padding: 80px 27px 110px;
+            }
+
+            .hero-content h1 {
+                font-size: 52px;
+            }
+
+            .hero-content p {
+                font-size: 13px;
+            }
+
+            .about-strip {
+                margin-top: -28px;
+                padding: 0 16px;
+            }
+
+            .strip-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .strip-item {
+                justify-content: flex-start;
+                padding: 19px 25px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .strip-item:last-child {
+                border-bottom: none;
+            }
+
+            .story-section {
+                padding: 85px 22px;
+            }
+
+            .story-container {
+                grid-template-columns: 1fr;
+                gap: 55px;
+            }
+
+            .story-images {
+                min-height: 410px;
+            }
+
+            .story-main-image {
+                height: 350px;
+                width: 85%;
+            }
+
+            .story-small-image {
+                height: 180px;
+                width: 48%;
+            }
+
+            .story-image-label {
+                bottom: 0;
+                padding: 13px 17px;
+            }
+
+            .story-content h2 {
+                font-size: 37px;
+            }
+
+            .mission-section,
+            .choose-section {
+                padding: 85px 22px;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-card {
+                padding: 35px 27px;
+            }
+
+            .experience-section {
+                background-attachment: scroll;
+                min-height: 410px;
+                padding: 75px 22px;
+            }
+
+            .choose-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .choose-card {
+                padding: 27px;
+            }
+
+            /* FOOTER */
+
+            .main-footer {
+                padding: 55px 25px 22px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px 20px;
+                padding-bottom: 40px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-about {
+                max-width: 100%;
+            }
+
+            .footer-middle {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px 0;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 480px) {
+
+            .main-header {
+                height: 76px;
+            }
+
+            .main-header.header-scrolled {
+                height: 70px;
+            }
+
+            .header-container {
+                width: 90%;
+            }
+
+            .brand-logo {
+                gap: 9px;
+            }
+
+            .logo-symbol {
+                width: 39px;
+                height: 39px;
+            }
+
+            .logo-name {
+                font-size: 16px;
+                letter-spacing: 1.5px;
+            }
+
+            .logo-tagline {
+                font-size: 8px;
+                letter-spacing: 1.5px;
+            }
+
+            .mobile-toggle {
+                width: 40px;
+                height: 40px;
+            }
+
+            .navigation {
+                max-height: calc(100vh - 76px);
+            }
+
+            .about-hero {
+                min-height: 460px;
+                background-position: 58% center;
+            }
+
+            .hero-content {
+                padding: 70px 22px 100px;
+            }
+
+            .hero-content h1 {
+                font-size: 44px;
+            }
+
+            .hero-eyebrow {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            .hero-content p {
+                font-size: 12px;
+            }
+
+            .hero-button {
+                padding: 14px 18px;
+                font-size: 9px;
+            }
+
+            .section-heading {
+                margin-bottom: 40px;
+            }
+
+            .section-heading h2 {
+                font-size: 32px;
+            }
+
+            .story-images {
+                min-height: 350px;
+            }
+
+            .story-main-image {
+                height: 300px;
+            }
+
+            .story-small-image {
+                height: 145px;
+            }
+
+            .story-content h2 {
+                font-size: 32px;
+            }
+
+            .mission-card {
+                padding: 30px 22px;
+            }
+
+            .mission-card h3 {
+                font-size: 26px;
+            }
+
+            .experience-content h2 {
+                font-size: 35px;
+            }
+
+            .choose-card {
+                padding: 25px 22px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 15px;
+            }
+
+            .footer-column h4 {
+                font-size: 10px;
+            }
+
+            .footer-column a {
+                font-size: 11px;
+            }
+
+            .footer-logo {
+                font-size: 22px;
+            }
+
+            .footer-middle p {
+                font-size: 17px;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .hero-content h1 {
+                font-size: 39px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+
+            .story-images {
+                min-height: 320px;
+            }
+
+            .story-main-image {
+                height: 275px;
+            }
+
+            .story-small-image {
+                height: 130px;
+            }
+        }
+
+        /* SCROLL TO TOP BUTTON */
+
+        .scroll-top {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            border-radius: 3px;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--gold-light);
+            transform: translateY(-4px);
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+        /* GOLD SCROLLBAR */
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #172B3A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg,#E8D19B 0%,#D6B77A 50%,#A98A50 100%);
+            border-radius: 20px;
+            border: 1px solid #172B3A;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F0D69B;
+        }
+
+        /* FLOATING SCROLL ARROW */
+
+        .scroll-arrow {
+            position: fixed;
+            right: 34px;
+            bottom: 34px;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(11,17,24,.78);
+            color: #D6B77A;
+            border: 1px solid rgba(214,183,122,.65);
+            border-radius: 50%;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-size: 19px;
+            cursor: pointer;
+            z-index: 99999;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px);
+            box-shadow: 0 5px 22px rgba(0,0,0,.22),inset 0 0 12px rgba(214,183,122,.035);
+            transition: background .4s ease,color .4s ease,border-color .4s ease,transform .4s ease,box-shadow .4s ease,opacity .4s ease,visibility .4s ease;
+        }
+
+        .scroll-arrow::before {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border: 1px solid rgba(214,183,122,.16);
+            border-radius: 50%;
+            transition: all .4s ease;
+        }
+
+        .scroll-arrow.show-scroll-top,
+        .scroll-arrow.show-scroll-down {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .scroll-arrow:hover {
+            background: #D6B77A;
+            color: #0B1118;
+            border-color: #D6B77A;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,.3),0 0 22px rgba(214,183,122,.18);
+        }
+
+        .scroll-arrow:hover::before {
+            inset: -8px;
+            border-color: rgba(214,183,122,.35);
+        }
+
+        .scroll-arrow i {
+            display: block;
+            transition: transform .35s ease;
+        }
+
+        .scroll-arrow:hover i {
+            transform: translateY(2px);
+        }
+
+        .scroll-arrow:focus-visible {
+            outline: 2px solid #D6B77A;
+            outline-offset: 5px;
+        }
+
+        @media (max-width: 576px) {
+            .scroll-arrow {
+                width: 46px;
+                height: 46px;
+                right: 16px;
+                bottom: 18px;
+                font-size: 17px;
+            }
+
+            .scroll-arrow::before {
+                inset: -4px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-arrow,
+            .scroll-arrow::before,
+            .scroll-arrow i {
+                transition: none;
+            }
+        }
+        /* ===================================
+   PREMIUM FLOATING MOUNTAIN CLOCK
+=================================== */
+
+.mountain-clock {
+    position: fixed;
+    left: 25px;
+    bottom: 25px;
+    z-index: 9990;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.mountain-clock-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 17px;
+
+    background: rgba(12, 23, 32, .95);
+    color: #F4F5F2;
+
+    border: 1px solid rgba(214, 183, 122, .35);
+    border-radius: 50px;
+
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+
+    transition: .3s ease;
+}
+
+.mountain-clock-toggle:hover {
+    border-color: #D6B77A;
+    transform: translateY(-2px);
+}
+
+.mountain-clock-toggle > i:first-child {
+    color: #D6B77A;
+    font-size: 17px;
+}
+
+#clockMiniTime {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-arrow {
+    color: #D6B77A;
+    font-size: 11px;
+    transition: transform .3s ease;
+}
+
+.mountain-clock.clock-open .clock-arrow {
+    transform: rotate(180deg);
+}
+
+.mountain-clock-panel {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+
+    width: 270px;
+    padding: 22px;
+
+    background: #0C1720;
+    color: #F4F5F2;
+
+    border: 1px solid rgba(214, 183, 122, .3);
+    border-radius: 18px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: .3s ease;
+}
+
+.mountain-clock.clock-open .mountain-clock-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.clock-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #D6B77A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.clock-panel-heading i {
+    font-size: 18px;
+}
+
+.clock-full-date {
+    margin-top: 18px;
+    color: #AAB4BE;
+    font-size: 12px;
+}
+
+.clock-full-time {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-label {
+    margin-top: 8px;
+    color: #D6B77A;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+
+    .mountain-clock {
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .mountain-clock-toggle {
+        padding: 11px 14px;
+        gap: 9px;
+    }
+
+    .mountain-clock-panel {
+        width: 250px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- ===================================
+         MAIN HEADER
+    =================================== -->
+
+    <header class="main-header" id="mainHeader">
+
+        <div class="header-container">
+
+            <a href="index.html" class="brand-logo">
+
+                <div class="logo-symbol">
+                    <svg viewBox="0 0 70 55" fill="none">
+                        <path d="M3 49L25 8L39 33L48 19L67 49H3Z"
+                              stroke="currentColor"
+                              stroke-width="2.2"
+                              stroke-linejoin="round"/>
+                        <path d="M17 23L25 8L34 25L27 20L23 25Z"
+                              fill="currentColor"/>
+                        <path d="M42 28L48 19L56 33L49 29L46 33Z"
+                              fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <div class="logo-content">
+                    <span class="logo-name">ALPINE <b>ASCENTS</b></span>
+                    <span class="logo-tagline">EXPLORE BEYOND LIMITS</span>
+                </div>
+
+            </a>
+
+            <!-- DESKTOP NAVIGATION -->
+
+            <nav class="navigation" id="navigation">
+
+                <a href="index.html" class="nav-item">Home</a>
+
+                <!-- EXPLORE -->
+
+                <div class="nav-group">
+
+                    <button class="nav-item dropdown-trigger" type="button">
+                        Explore
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <div class="mega-dropdown">
+
+                        <div class="dropdown-heading">
+                            <span>THE WORLD OF MOUNTAINEERING</span>
+                            <p>Learn about the art of climbing.</p>
+                        </div>
+
+                        <div class="dropdown-links">
+
+                               <a href="mountain-explorer.html">
+                            <i class="bi bi-info-circle"></i>
+                            <span>Mountain Explore</span>
+                        </a>
+
+                            <a href="history.html">
+                                <i class="bi bi-clock-history"></i>
+                                <span>History of Mountaineering</span>
+                            </a>
+
+                            <a href="types.html">
+                                <i class="bi bi-signpost-split"></i>
+                                <span>Types of Mountaineering</span>
+                            </a>
+
+                            <a href="techniques.html">
+                                <i class="bi bi-compass"></i>
+                                <span>Mountaineering Techniques</span>
+                            </a>
+
+                            <a href="sheltering.html">
+                                <i class="bi bi-house"></i>
+                                <span>Sheltering</span>
+                            </a>
+
+                            <a href="hazards.html">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                <span>Mountaineering Hazards</span>
+                            </a>
+
+                            <a href="records.html">
+                                <i class="bi bi-trophy"></i>
+                                <span>Mountaineering Records</span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- DISCOVER -->
+
+                <div class="nav-group">
+
+                    <button class="nav-item dropdown-trigger" type="button">
+                        Discover
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <div class="mega-dropdown small-dropdown">
+
+                        <div class="dropdown-heading">
+                            <span>INSPIRATION & COMMUNITY</span>
+                            <p>Discover people and achievements.</p>
+                        </div>
+
+                        <div class="dropdown-links">
+
+                            <a href="organizations.html">
+                                <i class="bi bi-globe2"></i>
+                                <span>Organizations & Clubs</span>
+                            </a>
+
+                            <a href="success-stories.html">
+                                <i class="bi bi-award"></i>
+                                <span>Success Stories</span>
+                            </a>
+
+                            <a href="about.html">
+                                <i class="bi bi-info-circle"></i>
+                                <span>About Us</span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RESOURCES -->
+
+                <div class="nav-group">
+
+                    <button class="nav-item dropdown-trigger" type="button">
+                        Resources
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+
+                    <div class="mega-dropdown small-dropdown">
+
+                        <div class="dropdown-heading">
+                            <span>EXPLORE MORE</span>
+                            <p>Knowledge, media and guidance.</p>
+                        </div>
+
+                        <div class="dropdown-links">
+
+                            <a href="gallerypage.html">
+                                <i class="bi bi-images"></i>
+                                <span>Gallery</span>
+                            </a>
+
+                            <a href="developments.html">
+                                <i class="bi bi-newspaper"></i>
+                                <span>Latest Developments</span>
+                            </a>
+
+                            <a href="guidelines.html">
+                                <i class="bi bi-journal-check"></i>
+                                <span>General Guidelines</span>
+                            </a>
+
+                            <a href="accessories.html">
+                                <i class="bi bi-backpack"></i>
+                                <span>Accessories</span>
+                            </a>
+
+                            <a href="feedback.html">
+                                <i class="bi bi-chat-square-text"></i>
+                                <span>Feedback</span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CONTACT -->
+
+                <a href="contact.html" class="explorer-button">
+                    <span>CONTACT</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </nav>
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button class="mobile-toggle"
+                    id="mobileToggle"
+                    type="button"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="about-hero">
+
+        <div class="hero-content">
+
+            <div class="hero-eyebrow">
+                DISCOVER OUR STORY
+            </div>
+
+            <h1>
+                Beyond the Peaks,<br>
+                <span>Beyond Limits.</span>
+            </h1>
+
+            <p>
+                We are driven by a passion for mountains, exploration
+                and the spirit of adventure. Discover the vision and
+                values that shape Alpine Ascents.
+            </p>
+
+            <a href="#ourStory" class="hero-button">
+                EXPLORE OUR STORY
+                <i class="bi bi-arrow-down"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- INTRO STRIP -->
+
+    <section class="about-strip">
+
+        <div class="strip-inner">
+
+            <div class="strip-item">
+                <i class="bi bi-mountain"></i>
+                <div>
+                    <strong>Passion for Mountains</strong>
+                    <span>Inspired by every summit</span>
+                </div>
+            </div>
+
+            <div class="strip-item">
+                <i class="bi bi-compass"></i>
+                <div>
+                    <strong>Spirit of Exploration</strong>
+                    <span>Discover beyond the ordinary</span>
+                </div>
+            </div>
+
+            <div class="strip-item">
+                <i class="bi bi-globe-americas"></i>
+                <div>
+                    <strong>Respect for Nature</strong>
+                    <span>Protect the alpine world</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- OUR STORY -->
+
+    <section class="story-section" id="ourStory">
+
+        <div class="story-container">
+
+            <div class="story-images reveal">
+
+                <img
+                    class="story-main-image"
+                    src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1000&q=85"
+                    alt="Beautiful alpine mountain landscape"
+                >
+
+                <img
+                    class="story-small-image"
+                    src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=700&q=85"
+                    alt="Majestic snow covered mountain"
+                >
+
+                <div class="story-image-label">
+                    <strong>Our Journey</strong>
+                    <span>INSPIRED BY THE WILD</span>
+                </div>
+
+            </div>
+
+            <div class="story-content reveal">
+
+                <div class="eyebrow">WHO WE ARE</div>
+
+                <h2>
+                    A Story Built on<br>
+                    <span>Adventure & Discovery.</span>
+                </h2>
+
+                <p>
+                    Alpine Ascents is a mountain-inspired platform
+                    dedicated to exploring the fascinating world of
+                    mountaineering. From legendary peaks and climbing
+                    history to essential techniques and mountain safety,
+                    we bring the spirit of the alpine world closer to you.
+                </p>
+
+                <p>
+                    We believe that mountains represent more than
+                    destinations. They represent courage, determination,
+                    discovery and the endless desire to go beyond
+                    what we once thought possible.
+                </p>
+
+                <p>
+                    Through knowledge, inspiration and a deep respect
+                    for nature, we aim to encourage everyone to discover
+                    the beauty and challenges of the mountains.
+                </p>
+
+                <div class="story-divider"></div>
+
+                <div class="story-quote">
+                    "The mountains are calling us to discover more."
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MISSION & VISION -->
+
+    <section class="mission-section">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">WHAT DRIVES US</div>
+
+            <h2>Our Mission & Vision</h2>
+
+            <p>
+                Every step forward is guided by our commitment
+                to knowledge, exploration and the natural world.
+            </p>
+
+        </div>
+
+        <div class="mission-grid">
+
+            <div class="mission-card reveal">
+
+                <div class="mission-icon">
+                    <i class="bi bi-compass"></i>
+                </div>
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    To make mountaineering knowledge, inspiration
+                    and essential resources accessible to everyone
+                    who wants to understand and appreciate the
+                    world of mountain exploration.
+                </p>
+
+            </div>
+
+            <div class="mission-card reveal">
+
+                <div class="mission-icon">
+                    <i class="bi bi-eye"></i>
+                </div>
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    To inspire a global community of curious,
+                    responsible and adventurous explorers who
+                    value the mountains, respect nature and
+                    continuously push beyond their limits.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+
+    <section class="experience-section">
+
+        <div class="experience-content reveal">
+
+            <div class="eyebrow">
+                THE SPIRIT OF EXPLORATION
+            </div>
+
+            <h2>
+                The Mountains Teach Us<br>
+                to Go <span>Further.</span>
+            </h2>
+
+            <p>
+                Every mountain has a story. Every journey brings
+                a lesson. And every summit reminds us that the
+                greatest adventures begin with curiosity.
+            </p>
+
+            <a href="gallerypage.html" class="hero-button">
+                EXPLORE OUR GALLERY
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="choose-section">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">THE ALPINE ASCENTS DIFFERENCE</div>
+
+            <h2>Why Explore With Us?</h2>
+
+            <p>
+                Discover a platform built around meaningful
+                information, mountain inspiration and responsible exploration.
+            </p>
+
+        </div>
+
+        <div class="choose-grid">
+
+            <div class="choose-card reveal">
+
+                <div class="choose-number">01</div>
+
+                <h3>Informative Resources</h3>
+
+                <p>
+                    Explore useful knowledge about climbing history,
+                    mountain environments, techniques, equipment
+                    and important safety considerations.
+                </p>
+
+            </div>
+
+            <div class="choose-card reveal">
+
+                <div class="choose-number">02</div>
+
+                <h3>Inspired Exploration</h3>
+
+                <p>
+                    Discover remarkable peaks, unforgettable
+                    climbing stories and the people who continue
+                    to shape the world of mountaineering.
+                </p>
+
+            </div>
+
+            <div class="choose-card reveal">
+
+                <div class="choose-number">03</div>
+
+                <h3>Responsible Adventure</h3>
+
+                <p>
+                    Learn why preparation, environmental awareness
+                    and respect for mountain communities matter
+                    in every outdoor experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="main-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-top">
+
+                <!-- BRAND -->
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+                        ALPINE <span>ASCENTS</span>
+                    </a>
+
+                    <p class="footer-tagline">
+                        EXPLORE BEYOND LIMITS
+                    </p>
+
+                    <p class="footer-about">
+                        Discover the fascinating world of mountaineering.
+                        Explore legendary peaks, learn about climbing
+                        adventures and experience the beauty of mountains.
+                    </p>
+
+                </div>
+
+                <!-- EXPLORE LINKS -->
+
+                <div class="footer-column">
+
+                    <h4>EXPLORE</h4>
+
+                    <a href="index.html">Home</a>
+                    <a href="history.html">History of Mountaineering</a>
+                    <a href="types.html">Types of Mountaineering</a>
+                    <a href="techniques.html">Climbing Techniques</a>
+                    <a href="records.html">Mountaineering Records</a>
+
+                </div>
+
+                <!-- DISCOVER LINKS -->
+
+                <div class="footer-column">
+
+                    <h4>DISCOVER</h4>
+
+                    <a href="sheltering.html">Sheltering</a>
+                    <a href="hazards.html">Mountain Hazards</a>
+                    <a href="organizations.html">Organizations & Clubs</a>
+                    <a href="success-stories.html">Success Stories</a>
+                    <a href="about.html">About Us</a>
+
+                </div>
+
+                <!-- RESOURCES -->
+
+                <div class="footer-column">
+
+                    <h4>RESOURCES</h4>
+
+                    <a href="gallerypage.html">Mountain Gallery</a>
+                    <a href="developments.html">Latest Developments</a>
+                    <a href="guidelines.html">General Guidelines</a>
+                    <a href="accessories.html">Accessories</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="contact.html">Contact</a>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER MIDDLE -->
+
+            <div class="footer-middle">
+
+                <div>
+
+                    <span class="footer-small-label">
+                        FOLLOW THE JOURNEY
+                    </span>
+
+                    <p>Explore. Discover. Reach Beyond.</p>
+
+                </div>
+
+                <div class="footer-socials">
+
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+    <!-- FLOATING MOUNTAIN CLOCK -->
+<div class="mountain-clock" id="mountainClock">
+
+    <button class="mountain-clock-toggle" id="clockToggle">
+        <i class="bi bi-mountain"></i>
+        <span id="clockMiniTime">00:00</span>
+        <i class="bi bi-chevron-up clock-arrow" id="clockArrow"></i>
+    </button>
+
+    <div class="mountain-clock-panel" id="clockPanel">
+
+        <div class="clock-panel-heading">
+            <span>ALPINE ASCENTS</span>
+            <i class="bi bi-compass"></i>
+        </div>
+
+        <div class="clock-full-date" id="clockFullDate">
+            Loading date...
+        </div>
+
+        <div class="clock-full-time" id="clockFullTime">
+            00:00:00
+        </div>
+
+        
+
+    </div>
+
+</div>
+
+    <!-- OLD SCROLL TO TOP BUTTON -->
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- JQUERY -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- BOOTSTRAP JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CUSTOM JAVASCRIPT -->
+
+    <script>
+        $(document).ready(function () {
+
+            // ===================================
+            // 01. HEADER NAVIGATION
+            // ===================================
+
+            const header = $("#mainHeader");
+            const navigation = $("#navigation");
+            const mobileToggle = $("#mobileToggle");
+            const dropdownGroups = $(".nav-group");
+
+            // MOBILE MENU
+
+            mobileToggle.on("click", function (event) {
+
+                event.stopPropagation();
+
+                const opened = !navigation.hasClass("navigation-open");
+
+                navigation.toggleClass("navigation-open", opened);
+
+                $(this)
+                    .toggleClass("toggle-active", opened)
+                    .attr("aria-expanded", opened)
+                    .attr("aria-label", opened ? "Close navigation" : "Open navigation");
+
+                if (!opened) {
+                    dropdownGroups.removeClass("dropdown-open");
+                }
+
+            });
+
+            // DROPDOWN TOGGLE
+
+            $(".dropdown-trigger").on("click", function (event) {
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                const currentGroup = $(this).closest(".nav-group");
+                const isOpen = currentGroup.hasClass("dropdown-open");
+
+                dropdownGroups.removeClass("dropdown-open");
+
+                if (!isOpen) {
+                    currentGroup.addClass("dropdown-open");
+                }
+
+            });
+
+            // CLOSE DROPDOWN OUTSIDE CLICK
+
+            $(document).on("click", function (event) {
+
+                if (!$(event.target).closest(".nav-group").length) {
+                    dropdownGroups.removeClass("dropdown-open");
+                }
+
+                if (
+                    window.innerWidth <= 1050 &&
+                    !$(event.target).closest(".main-header").length
+                ) {
+                    navigation.removeClass("navigation-open");
+
+                    mobileToggle
+                        .removeClass("toggle-active")
+                        .attr("aria-expanded", "false")
+                        .attr("aria-label", "Open navigation");
+
+                    dropdownGroups.removeClass("dropdown-open");
+                }
+
+            });
+
+            // CLOSE MOBILE MENU AFTER LINK CLICK
+
+            $(".navigation a").on("click", function () {
+
+                if (window.innerWidth <= 1050) {
+
+                    navigation.removeClass("navigation-open");
+
+                    mobileToggle
+                        .removeClass("toggle-active")
+                        .attr("aria-expanded", "false")
+                        .attr("aria-label", "Open navigation");
+
+                    dropdownGroups.removeClass("dropdown-open");
+
+                }
+
+            });
+
+            // STICKY HEADER
+
+            function updateHeader() {
+                header.toggleClass("header-scrolled", $(window).scrollTop() > 35);
+            }
+
+            updateHeader();
+
+            $(window).on("scroll", updateHeader);
+
+            // ACTIVE NAVIGATION LINK
+
+            let currentPage = window.location.pathname.split("/").pop();
+
+            if (!currentPage) {
+                currentPage = "index.html";
+            }
+
+            $(".navigation a").each(function () {
+
+                if ($(this).attr("href") === currentPage) {
+
+                    $(this).addClass("active");
+
+                    $(this).closest(".nav-group")
+                        .find(".dropdown-trigger")
+                        .addClass("active");
+
+                }
+
+            });
+
+            // RESET MOBILE MENU ON RESIZE
+
+            $(window).on("resize", function () {
+
+                if (window.innerWidth > 1050) {
+
+                    navigation.removeClass("navigation-open");
+
+                    mobileToggle
+                        .removeClass("toggle-active")
+                        .attr("aria-expanded", "false")
+                        .attr("aria-label", "Open navigation");
+
+                    dropdownGroups.removeClass("dropdown-open");
+
+                }
+
+            });
+
+            // REVEAL ANIMATION
+
+            function revealElements() {
+
+                $(".reveal").each(function () {
+
+                    const elementTop = $(this).offset().top;
+
+                    const windowBottom =
+                        $(window).scrollTop() + $(window).height();
+
+                    if (windowBottom > elementTop + 60) {
+                        $(this).addClass("visible");
+                    }
+
+                });
+
+            }
+
+            $(window).on("scroll", revealElements);
+
+            revealElements();
+
+        });
+    </script>
+
+    <!-- FLOATING SCROLL ARROW -->
+
+    <button
+        id="scrollArrow"
+        class="scroll-arrow"
+        type="button"
+        aria-label="Scroll to bottom"
+        title="Scroll to bottom">
+
+        <i class="bi bi-arrow-down"></i>
+
+    </button>
+
+    <!-- SCROLL ARROW JAVASCRIPT -->
+
+    <script>
+        (function () {
+
+            "use strict";
+
+            const scrollArrow = document.getElementById("scrollArrow");
+
+            if (!scrollArrow) return;
+
+            const arrowIcon = scrollArrow.querySelector("i");
+
+            if (!arrowIcon) return;
+
+            // UPDATE ARROW POSITION
+
+            function updateScrollArrow() {
+
+                const scrollPosition = window.scrollY;
+
+                const documentHeight =
+                    document.documentElement.scrollHeight;
+
+                const windowHeight = window.innerHeight;
+
+                const maxScroll = Math.max(
+                    0,
+                    documentHeight - windowHeight
+                );
+
+                const isAtTop = scrollPosition <= 5;
+
+                const isAtBottom =
+                    scrollPosition >= maxScroll - 5;
+
+                scrollArrow.classList.remove(
+                    "show-scroll-top",
+                    "show-scroll-down"
+                );
+
+                // TOP: SHOW DOWN ARROW
+
+                if (isAtTop && maxScroll > 5) {
+
+                    arrowIcon.className = "bi bi-arrow-down";
+
+                    scrollArrow.setAttribute(
+                        "aria-label",
+                        "Scroll to bottom"
+                    );
+
+                    scrollArrow.setAttribute(
+                        "title",
+                        "Scroll to bottom"
+                    );
+
+                    scrollArrow.classList.add("show-scroll-down");
+
+                }
+
+                // BOTTOM: SHOW UP ARROW
+
+                else if (isAtBottom && maxScroll > 5) {
+
+                    arrowIcon.className = "bi bi-arrow-up";
+
+                    scrollArrow.setAttribute(
+                        "aria-label",
+                        "Scroll to top"
+                    );
+
+                    scrollArrow.setAttribute(
+                        "title",
+                        "Scroll to top"
+                    );
+
+                    scrollArrow.classList.add("show-scroll-top");
+
+                }
+
+            }
+
+            // ARROW CLICK
+
+            scrollArrow.addEventListener("click", function () {
+
+                const maxScroll =
+                    document.documentElement.scrollHeight -
+                    window.innerHeight;
+
+                const isAtTop = window.scrollY <= 5;
+
+                window.scrollTo({
+                    top: isAtTop ? maxScroll : 0,
+                    behavior: "smooth"
+                });
+
+            });
+
+            // SCROLL EVENT
+
+            window.addEventListener(
+                "scroll",
+                updateScrollArrow,
+                { passive: true }
+            );
+
+            // RESIZE EVENT
+
+            window.addEventListener("resize", updateScrollArrow);
+
+            // PAGE LOAD EVENT
+
+            window.addEventListener("load", updateScrollArrow);
+
+            // INITIAL CHECK
+
+            updateScrollArrow();
+
+        })();
+    </script>
+<script>
+(function () {
+
+    const clock = document.getElementById("mountainClock");
+    const toggle = document.getElementById("clockToggle");
+
+    const miniTime = document.getElementById("clockMiniTime");
+    const fullTime = document.getElementById("clockFullTime");
+    const fullDate = document.getElementById("clockFullDate");
+
+    if (!clock || !toggle || !miniTime || !fullTime || !fullDate) return;
+
+    toggle.addEventListener("click", function () {
+        clock.classList.toggle("clock-open");
+    });
+
+    function updateClock() {
+
+        const now = new Date();
+
+        miniTime.textContent = now.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        fullTime.textContent = now.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+        });
+
+        fullDate.textContent = now.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+})();
+</script>
+</body>
+</html>

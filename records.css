@@ -1,0 +1,2067 @@
+
+/* =========================================================
+   ALPINE ASCENTS — WORLD MOUNTAINEERING RECORDS
+   File: records.css
+========================================================= */
+
+/* =========================================
+   01. ROOT & RESET
+========================================= */
+
+:root {
+    --navy: #172B3A;
+    --dark: #0B1118;
+    --dark-soft: #101C26;
+    --gold: #D6B77A;
+    --glacier: #A8D5E5;
+    --white: #F4F5F2;
+    --muted: #AAB4BE;
+    --paper: #EEF1F0;
+    --ink: #172B3A;
+
+    --border: rgba(168, 213, 229, 0.15);
+    --gold-border: rgba(214, 183, 122, 0.28);
+
+    --heading-font: "Playfair Display", Georgia, serif;
+    --body-font: "DM Sans", Arial, sans-serif;
+
+    --container: 1240px;
+    --transition: 0.4s cubic-bezier(.2, .75, .25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) var(--navy);
+}
+
+body {
+    overflow-x: hidden;
+    background: var(--dark);
+    color: var(--white);
+    font-family: var(--body-font);
+    line-height: 1.7;
+}
+
+body,
+button,
+input,
+textarea {
+    font-family: var(--body-font);
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+}
+
+.records-container {
+    width: min(var(--container), calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.section-pad {
+    padding: 115px 0;
+}
+
+.eyebrow,
+.records-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.4px;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.records-section-heading h2,
+.section-heading-center h2,
+.everest-history-content h2,
+.records-cta-content h2 {
+    margin: 18px 0 22px;
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: clamp(36px, 4.3vw, 58px);
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -1.2px;
+}
+
+.records-section-heading h2 span,
+.section-heading-center h2 span,
+.everest-history-content h2 span,
+.records-cta-content h2 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.section-heading-center {
+    max-width: 760px;
+    margin: 0 auto 58px;
+    text-align: center;
+}
+
+.section-heading-center > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* =========================================
+   02. MAIN HEADER
+========================================= */
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 92px;
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.35s ease;
+}
+
+.main-header.header-scrolled {
+    height: 80px;
+    background: rgba(23, 43, 58, 0.85);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1500px;
+    height: 100%;
+    margin: auto;
+}
+
+
+/* LOGO */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-shrink: 0;
+}
+
+.logo-symbol {
+    width: 48px;
+    height: 48px;
+    color: var(--gold);
+    transition: transform 0.4s ease;
+}
+
+.brand-logo:hover .logo-symbol {
+    transform: translateY(-3px);
+}
+
+.logo-symbol svg {
+    width: 100%;
+    height: 100%;
+}
+
+.logo-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.logo-name {
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.logo-name b {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.logo-tagline {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 31px;
+    height: 100%;
+}
+
+.nav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    background: none;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--gold);
+}
+
+.nav-item::after {
+    position: absolute;
+    bottom: -11px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    content: "";
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+    width: 100%;
+}
+
+.dropdown-trigger i {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+.nav-group.dropdown-open .dropdown-trigger i {
+    transform: rotate(180deg);
+}
+
+
+/* DROPDOWN */
+
+.nav-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.mega-dropdown {
+    position: absolute;
+    top: calc(100% - 3px);
+    left: -25px;
+    width: 330px;
+    padding: 23px;
+    background: var(--navy);
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.3s ease;
+}
+
+.nav-group:hover .mega-dropdown,
+.nav-group.dropdown-open .mega-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.small-dropdown {
+    width: 300px;
+}
+
+.dropdown-heading {
+    padding-bottom: 17px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(168, 213, 229, 0.13);
+}
+
+.dropdown-heading span {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.dropdown-heading p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.dropdown-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dropdown-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    color: #D1D9DF;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 3px;
+    transition: all 0.25s ease;
+}
+
+.dropdown-links a i {
+    width: 18px;
+    color: var(--glacier);
+    font-size: 15px;
+}
+
+.dropdown-links a:hover {
+    padding-left: 17px;
+    color: var(--gold);
+    background: rgba(201, 169, 110, 0.08);
+}
+
+.dropdown-links a:hover i {
+    color: var(--gold);
+}
+
+
+/* 3D EXPLORER */
+
+.explorer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    height: 43px;
+    padding: 0 17px;
+    color: #111820;
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.explorer-button:hover {
+    color: var(--glacier);
+    background: transparent;
+    border-color: var(--glacier);
+}
+
+.explorer-button i {
+    font-size: 15px;
+    transition: transform 0.3s ease;
+}
+
+.explorer-button:hover i {
+    transform: translate(3px, -3px);
+}
+
+
+/* MOBILE TOGGLE */
+
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 43px;
+    height: 43px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid rgba(201, 169, 110, 0.4);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.mobile-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+}
+
+.mobile-toggle.toggle-active span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-toggle.toggle-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-toggle.toggle-active span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =========================================
+   03. HERO SECTION
+========================================= */
+
+.records-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 790px;
+    height: 100vh;
+    max-height: 980px;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(5, 12, 19, 0.91) 0%, rgba(5, 12, 19, 0.68) 42%, rgba(5, 12, 19, 0.12) 100%),
+        linear-gradient(0deg, rgba(5, 12, 19, 0.76), transparent 58%),
+        url("image-records-page/image1.jpeg") center 48% / cover no-repeat;
+    background-color: #101D28;
+}
+
+.records-hero::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(168, 213, 229, 0.06) 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.records-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 72% 45%, transparent 0%, rgba(5, 12, 19, 0.18) 70%);
+}
+
+.records-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    padding-top: 75px;
+    animation: recordsFadeUp 1s ease both;
+}
+
+.records-hero-content h1 {
+    margin: 25px 0 24px;
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: clamp(64px, 8vw, 108px);
+    font-weight: 500;
+    line-height: 0.99;
+    letter-spacing: -3px;
+}
+
+.records-hero-content h1 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.records-hero-content > p {
+    max-width: 620px;
+    color: rgba(244, 245, 242, 0.79);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.records-hero-actions,
+.cta-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.records-hero-actions a,
+.cta-actions a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 16px 28px;
+    overflow: hidden;
+    border-radius: 2px;
+    font-family: var(--body-font);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+
+/* GOLD BUTTON */
+
+.records-hero-actions .btn-gold,
+.cta-actions .btn-gold {
+    color: var(--dark);
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    box-shadow: 0 7px 22px rgba(214, 183, 122, 0.16);
+}
+
+.records-hero-actions .btn-gold:hover,
+.cta-actions .btn-gold:hover {
+    color: var(--gold);
+    background: transparent;
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 13px 28px rgba(214, 183, 122, 0.22);
+}
+
+
+/* OUTLINE BUTTON */
+
+.records-hero-actions .btn-outline-light,
+.cta-actions .btn-outline-light {
+    color: var(--white);
+    background: transparent;
+    border: 1px solid rgba(244, 245, 242, 0.7);
+}
+
+.records-hero-actions .btn-outline-light:hover,
+.cta-actions .btn-outline-light:hover {
+    color: var(--dark);
+    background: var(--white);
+    border-color: var(--white);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(255, 255, 255, 0.12);
+}
+
+.records-hero-actions a i,
+.cta-actions a i {
+    display: inline-block;
+    transition: transform 0.35s ease;
+}
+
+.records-hero-actions a:hover i,
+.cta-actions a:hover i {
+    transform: translate(4px, -3px);
+}
+
+.records-hero-actions a:active,
+.cta-actions a:active {
+    transform: translateY(-1px) scale(0.97);
+}
+
+.hero-bottom-label {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px max(24px, calc((100% - var(--container)) / 2));
+    color: rgba(244, 245, 242, 0.72);
+    background: rgba(8, 16, 23, 0.43);
+    border-top: 1px solid rgba(214, 183, 122, 0.22);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   04. INTRODUCTION
+========================================= */
+
+.records-intro {
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.records-intro .records-section-heading h2 {
+    color: var(--ink);
+}
+
+.records-intro .records-section-heading h2 span,
+.records-intro .eyebrow {
+    color: #9C7B43;
+}
+
+.records-intro p {
+    margin: 0 0 17px;
+    color: #59636B;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.records-intro-image {
+    position: relative;
+    min-height: 490px;
+    overflow: hidden;
+    background: #263B49;
+    box-shadow: 22px 22px 0 rgba(23, 43, 58, 0.08);
+}
+
+.records-intro-image img {
+    height: 490px;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(.2, .75, .25, 1);
+}
+
+.records-intro-image:hover img {
+    transform: scale(1.07);
+}
+
+.records-intro-image::after {
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(0deg, rgba(5, 12, 19, 0.86), transparent);
+    content: "";
+}
+
+.image-caption {
+    position: absolute;
+    right: 28px;
+    bottom: 27px;
+    left: 28px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.image-caption span {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.image-caption strong {
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    color: #9C7B43;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: gap var(--transition), color var(--transition);
+}
+
+.text-link:hover {
+    gap: 19px;
+    color: var(--ink);
+}
+
+
+/* =========================================
+   05. RECORD HIGHLIGHTS
+========================================= */
+
+.record-highlights {
+    background: #101B25;
+}
+
+.highlight-card {
+    position: relative;
+    height: 100%;
+    min-height: 310px;
+    padding: 36px 32px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #172B3A, #101A23);
+    border: 1px solid var(--border);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.highlight-card::before {
+    position: absolute;
+    top: -70px;
+    right: -70px;
+    width: 170px;
+    height: 170px;
+    border: 1px solid rgba(214, 183, 122, 0.14);
+    border-radius: 50%;
+    content: "";
+    transition: transform 0.7s ease;
+}
+
+.highlight-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold-border);
+    box-shadow: 0 24px 45px rgba(0, 0, 0, 0.25);
+}
+
+.highlight-card:hover::before {
+    transform: scale(1.45);
+}
+
+.highlight-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 27px;
+    color: var(--gold);
+    background: rgba(214, 183, 122, 0.09);
+    border: 1px solid var(--gold-border);
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.highlight-label,
+.record-category {
+    color: var(--glacier);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.highlight-card h3 {
+    margin: 9px 0 4px;
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.highlight-value {
+    display: block;
+    margin: 4px 0 13px;
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.highlight-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   06. HIGHEST MOUNTAINS
+========================================= */
+
+.highest-mountains {
+    background: var(--dark);
+}
+
+.mountain-record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.mountain-record-card {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr) 175px;
+    min-height: 245px;
+    overflow: hidden;
+    background: #121F2A;
+    border: 1px solid var(--border);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.mountain-record-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold-border);
+    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.28);
+}
+
+.mountain-record-image {
+    position: relative;
+    min-height: 245px;
+    overflow: hidden;
+    background: #1A2C39;
+}
+
+.mountain-record-image img {
+    height: 100%;
+    min-height: 245px;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.mountain-record-card:hover .mountain-record-image img {
+    transform: scale(1.09);
+}
+
+.mountain-record-image::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 50%, rgba(11, 17, 24, 0.18));
+    content: "";
+}
+
+.mountain-rank {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--dark);
+    background: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.mountain-record-info {
+    align-self: center;
+    padding: 30px 36px;
+}
+
+.mountain-record-info h3 {
+    margin: 8px 0 10px;
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.mountain-record-info > p {
+    max-width: 610px;
+    margin-bottom: 19px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.mountain-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.mountain-specs div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mountain-specs span,
+.mountain-height span,
+.mountain-height small {
+    color: var(--glacier);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.mountain-specs strong {
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mountain-height {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(214, 183, 122, 0.055);
+    border-left: 1px solid var(--border);
+    text-align: center;
+}
+
+.mountain-height strong {
+    margin: 8px 0 1px;
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-size: clamp(25px, 2.5vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.mountain-height small {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   07. HISTORIC EVEREST ASCENT
+========================================= */
+
+.everest-history {
+    position: relative;
+    overflow: hidden;
+    background: #142432;
+}
+
+.everest-history::before {
+    position: absolute;
+    top: -170px;
+    left: -160px;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(168, 213, 229, 0.08);
+    border-radius: 50%;
+    content: "";
+}
+
+.everest-history-image {
+    position: relative;
+    min-height: 560px;
+    overflow: hidden;
+    background: #263B49;
+}
+
+.everest-history-image img {
+    height: 560px;
+    object-fit: cover;
+    filter: saturate(0.78);
+    transition: transform 0.9s ease, filter 0.9s ease;
+}
+
+.everest-history-image:hover img {
+    transform: scale(1.06);
+    filter: saturate(1);
+}
+
+.everest-history-image::after {
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(0deg, rgba(5, 12, 19, 0.8), transparent);
+    content: "";
+}
+
+.historic-image-label {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px;
+    background: rgba(11, 17, 24, 0.82);
+    border-left: 3px solid var(--gold);
+    backdrop-filter: blur(8px);
+}
+
+.historic-image-label span {
+    color: var(--glacier);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.historic-image-label strong {
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.historic-image-label small {
+    color: var(--white);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.everest-history-content {
+    position: relative;
+    z-index: 1;
+}
+
+.everest-history-content h2 {
+    font-size: clamp(37px, 4vw, 54px);
+}
+
+.everest-history-content > p {
+    margin-bottom: 17px;
+    color: rgba(244, 245, 242, 0.72);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.historic-climbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 31px;
+}
+
+.historic-climbers div {
+    padding: 17px 19px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+}
+
+.historic-climbers span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--glacier);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.historic-climbers strong {
+    color: var(--gold);
+    font-family: var(--heading-font);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   08. LEGENDARY CLIMBERS
+========================================= */
+
+.legendary-climbers {
+    background: #0D151D;
+}
+
+.climber-card {
+    height: 100%;
+    overflow: hidden;
+    background: #14232F;
+    border: 1px solid var(--border);
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.climber-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--gold-border);
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.28);
+}
+
+.climber-image {
+    position: relative;
+    height: 315px;
+    overflow: hidden;
+    background: #263B49;
+}
+
+.climber-image img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(22%);
+    transition: transform 0.8s ease, filter 0.8s ease;
+}
+
+.climber-card:hover .climber-image img {
+    transform: scale(1.08);
+    filter: grayscale(0%);
+}
+
+.climber-overlay {
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(0deg, rgba(11, 17, 24, 0.68), transparent);
+}
+
+.climber-info {
+    padding: 25px 23px 29px;
+}
+
+.climber-info > span {
+    color: var(--glacier);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.climber-info h3 {
+    margin: 7px 0 10px;
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.climber-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   09. RECORD CATEGORIES
+========================================= */
+
+.record-categories {
+    background: var(--dark);
+}
+
+.category-card {
+    position: relative;
+    height: 100%;
+    min-height: 235px;
+    padding: 32px 29px;
+    background: #14232F;
+    border: 1px solid var(--border);
+    transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.category-card::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    content: "";
+    transition: width 0.5s ease;
+}
+
+.category-card:hover {
+    background: #192D3B;
+    border-color: var(--gold-border);
+    transform: translateY(-8px);
+}
+
+.category-card:hover::after {
+    width: 100%;
+}
+
+.category-card > i {
+    display: inline-grid;
+    place-items: center;
+    width: 51px;
+    height: 51px;
+    margin-bottom: 22px;
+    color: var(--gold);
+    background: rgba(214, 183, 122, 0.08);
+    border: 1px solid var(--gold-border);
+    border-radius: 50%;
+    font-size: 21px;
+    transition: transform var(--transition), background var(--transition);
+}
+
+.category-card:hover > i {
+    background: rgba(214, 183, 122, 0.15);
+    transform: rotateY(180deg);
+}
+
+.category-card h3 {
+    margin-bottom: 9px;
+    color: var(--white);
+    font-family: var(--heading-font);
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.category-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   10. FINAL CTA
+========================================= */
+
+.records-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 520px;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(5, 12, 19, 0.94), rgba(5, 12, 19, 0.66) 58%, rgba(5, 12, 19, 0.32)),
+        linear-gradient(0deg, rgba(5, 12, 19, 0.35), rgba(5, 12, 19, 0.35)),
+        url("image-records-page/image18.jpg") center 48% / cover no-repeat;
+    background-color: var(--navy);
+}
+
+.records-cta-content {
+    max-width: 760px;
+    padding: 95px 0;
+}
+
+.records-cta-content h2 {
+    margin-top: 19px;
+    font-size: clamp(42px, 5vw, 65px);
+}
+
+.records-cta-content > p {
+    max-width: 600px;
+    margin-bottom: 28px;
+    color: rgba(244, 245, 242, 0.78);
+    font-size: 15px;
+}
+
+
+/* =====================================
+FOOTER
+===================================== */
+.main-footer {
+    background: #121D27;
+    padding: 75px 8% 25px;
+    border-top: 1px solid rgba(201, 169, 110, 0.4);
+}
+.footer-container {
+    max-width: 1300px;
+    margin: auto;
+}
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
+    gap: 55px;
+    padding-bottom: 65px;
+}
+.footer-logo {
+    display: inline-block;
+    color: #F4F5F2;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+.footer-logo span {
+    color: #C9A96E;
+}
+.footer-tagline {
+    color: #A8D5E5;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+.footer-about {
+    max-width: 310px;
+    color: #AAB4BE;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 22px;
+}
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.footer-column h4 {
+    color: #C9A96E;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+.footer-column a {
+    color: #AAB4BE;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.footer-column a:hover {
+    color: #C9A96E;
+    transform: translateX(5px);
+}
+.footer-middle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(201, 169, 110, 0.2);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+}
+.footer-small-label {
+    color: #C9A96E;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+.footer-middle p {
+    color: #F4F5F2;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-top: 8px;
+}
+.footer-socials {
+    display: flex;
+    gap: 12px;
+}
+.footer-socials a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    color: #C9A96E;
+    border: 1px solid rgba(201, 169, 110, 0.5);
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.footer-socials a:hover {
+    background: #C9A96E;
+    color: #0B1118;
+}
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 25px;
+}
+.footer-bottom p {
+    color: #AAB4BE;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+
+/* =========================================
+   12. SCROLL ARROW
+========================================= */
+
+.scroll-arrow {
+    position: fixed;
+    right: 34px;
+    bottom: 34px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: var(--gold);
+    background: rgba(11, 17, 24, 0.78);
+    border: 1px solid rgba(214, 183, 122, 0.65);
+    border-radius: 50%;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font-size: 19px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px);
+    box-shadow:
+        0 5px 22px rgba(0, 0, 0, 0.22),
+        inset 0 0 12px rgba(214, 183, 122, 0.035);
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        transform 0.4s cubic-bezier(.2, .8, .2, 1),
+        box-shadow 0.4s ease,
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+.scroll-arrow::before {
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgba(214, 183, 122, 0.16);
+    border-radius: 50%;
+    content: "";
+    transition: all 0.4s ease;
+}
+
+.scroll-arrow:hover {
+    color: var(--dark);
+    background: var(--gold);
+    border-color: var(--gold);
+    opacity: 1;
+    transform: translateY(-4px);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        0 0 22px rgba(214, 183, 122, 0.18);
+}
+
+.scroll-arrow:hover::before {
+    inset: -8px;
+    border-color: rgba(214, 183, 122, 0.35);
+}
+
+.scroll-arrow i {
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.scroll-arrow:hover i {
+    transform: translateY(2px);
+}
+
+.scroll-arrow:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+.scroll-arrow.show-scroll-top,
+.scroll-arrow.show-scroll-down,
+.scroll-arrow.show-scroll {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   13. SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--navy);
+    border: none;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #E8D19B 0%,
+        var(--gold) 50%,
+        #A98A50 100%
+    );
+    border: 1px solid var(--navy);
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #F0D69B;
+}
+
+
+/* =========================================
+   14. ANIMATIONS
+========================================= */
+
+@keyframes navigationReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes recordsFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+========================================= */
+
+/* TABLET / SMALL DESKTOP */
+
+@media (max-width: 1200px) {
+    .header-container {
+        width: 94%;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .logo-name {
+        font-size: 18px;
+    }
+
+    .nav-item {
+        font-size: 12px;
+    }
+
+    .mountain-record-card {
+        grid-template-columns: 235px minmax(0, 1fr) 150px;
+    }
+}
+
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 1050px) {
+    .main-header,
+    .main-header.header-scrolled {
+        height: 78px;
+    }
+
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 78px);
+        padding: 15px 5% 25px;
+        overflow-y: auto;
+        background: var(--dark);
+        border-bottom: 1px solid rgba(201, 169, 110, 0.25);
+    }
+
+    .navigation.navigation-open {
+        display: flex;
+        animation: navigationReveal 0.3s ease;
+    }
+
+    .nav-item {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 15px 0;
+        font-size: 14px;
+    }
+
+    .nav-item::after {
+        display: none;
+    }
+
+    .nav-group {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .dropdown-trigger {
+        text-align: left;
+    }
+
+    .mega-dropdown,
+    .small-dropdown {
+        position: static;
+        display: none;
+        width: 100%;
+        margin: 0 0 10px;
+        padding: 15px;
+        border: 1px solid rgba(201, 169, 110, 0.2);
+        border-top: 2px solid var(--gold);
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-group:hover .mega-dropdown {
+        display: none;
+    }
+
+    .nav-group.dropdown-open .mega-dropdown {
+        display: block;
+    }
+
+    .explorer-button {
+        width: fit-content;
+        margin-top: 15px;
+    }
+
+    .records-hero {
+        min-height: 720px;
+    }
+
+    .mountain-record-card {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .mountain-height {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 15px;
+        padding: 14px 22px;
+        border-top: 1px solid var(--border);
+        border-left: 0;
+    }
+
+    .mountain-height strong {
+        margin: 0;
+        font-size: 24px;
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .records-container {
+        width: min(calc(100% - 36px), var(--container));
+    }
+
+    .section-pad {
+        padding: 82px 0;
+    }
+
+    .header-container {
+        width: calc(100% - 36px);
+    }
+
+    .records-hero {
+        min-height: 700px;
+        height: auto;
+        max-height: none;
+        padding: 145px 0 100px;
+        background-position: 58% center;
+    }
+
+    .records-hero-content {
+        padding-top: 0;
+    }
+
+    .records-hero-content h1 {
+        font-size: clamp(55px, 13vw, 82px);
+        letter-spacing: -2px;
+    }
+
+    .records-hero-content > p {
+        font-size: 14px;
+    }
+
+    .hero-bottom-label {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 23px;
+        padding: 17px 15px;
+        font-size: 8px;
+    }
+
+    .records-hero-actions,
+    .cta-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .records-hero-actions a,
+    .cta-actions a {
+        width: 100%;
+    }
+
+    .section-heading-center {
+        margin-bottom: 40px;
+    }
+
+    .records-intro-image,
+    .records-intro-image img {
+        min-height: 360px;
+        height: 360px;
+    }
+
+    .highlight-card {
+        min-height: 270px;
+    }
+
+    .mountain-record-card {
+        grid-template-columns: 1fr;
+    }
+
+    .mountain-record-image,
+    .mountain-record-image img {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .mountain-record-info {
+        padding: 26px 24px;
+    }
+
+    .mountain-height {
+        grid-column: auto;
+        padding: 15px 24px;
+    }
+
+    .everest-history-image,
+    .everest-history-image img {
+        min-height: 390px;
+        height: 390px;
+    }
+
+    .historic-climbers {
+        grid-template-columns: 1fr;
+    }
+
+    .climber-image {
+        height: 350px;
+    }
+
+    .records-cta {
+        min-height: 470px;
+        background-position: 60% center;
+    }
+
+    .records-cta-content {
+        padding: 75px 0;
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 20px;
+    }
+
+    .main-footer {
+        padding: 55px 7% 22px;
+    }
+
+    .footer-middle {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 7px;
+        line-height: 1.8;
+    }
+
+    .scroll-arrow {
+        right: 19px;
+        bottom: 20px;
+        width: 46px;
+        height: 46px;
+        font-size: 17px;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+    .section-pad {
+        padding: 70px 0;
+    }
+
+    .header-container {
+        width: 92%;
+    }
+
+    .logo-symbol {
+        width: 39px;
+        height: 39px;
+    }
+
+    .logo-name {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .logo-tagline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .mobile-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .records-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .records-section-heading h2,
+    .section-heading-center h2,
+    .everest-history-content h2 {
+        font-size: 37px;
+    }
+
+    .records-hero {
+        min-height: 680px;
+        padding-top: 130px;
+    }
+
+    .records-hero-content h1 {
+        font-size: 55px;
+    }
+
+    .records-hero-content > p {
+        font-size: 13px;
+    }
+
+    .hero-bottom-label {
+        letter-spacing: 1.2px;
+    }
+
+    .records-intro-image,
+    .records-intro-image img {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .image-caption {
+        right: 18px;
+        bottom: 18px;
+        left: 18px;
+    }
+
+    .image-caption strong {
+        font-size: 19px;
+    }
+
+    .mountain-record-info h3 {
+        font-size: 28px;
+    }
+
+    .mountain-specs {
+        gap: 22px;
+    }
+
+    .everest-history-image,
+    .everest-history-image img {
+        min-height: 320px;
+        height: 320px;
+    }
+
+    .historic-image-label {
+        right: 14px;
+        bottom: 14px;
+        padding: 14px 17px;
+    }
+
+    .historic-image-label strong {
+        font-size: 38px;
+    }
+
+    .climber-image {
+        height: 290px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   16. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* ===================================
+   PREMIUM FLOATING MOUNTAIN CLOCK
+=================================== */
+
+.mountain-clock {
+    position: fixed;
+    left: 25px;
+    bottom: 25px;
+    z-index: 9990;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.mountain-clock-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 17px;
+
+    background: rgba(12, 23, 32, .95);
+    color: #F4F5F2;
+
+    border: 1px solid rgba(214, 183, 122, .35);
+    border-radius: 50px;
+
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+
+    transition: .3s ease;
+}
+
+.mountain-clock-toggle:hover {
+    border-color: #D6B77A;
+    transform: translateY(-2px);
+}
+
+.mountain-clock-toggle > i:first-child {
+    color: #D6B77A;
+    font-size: 17px;
+}
+
+#clockMiniTime {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-arrow {
+    color: #D6B77A;
+    font-size: 11px;
+    transition: transform .3s ease;
+}
+
+.mountain-clock.clock-open .clock-arrow {
+    transform: rotate(180deg);
+}
+
+.mountain-clock-panel {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+
+    width: 270px;
+    padding: 22px;
+
+    background: #0C1720;
+    color: #F4F5F2;
+
+    border: 1px solid rgba(214, 183, 122, .3);
+    border-radius: 18px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: .3s ease;
+}
+
+.mountain-clock.clock-open .mountain-clock-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.clock-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: #D6B77A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.clock-panel-heading i {
+    font-size: 18px;
+}
+
+.clock-full-date {
+    margin-top: 18px;
+    color: #AAB4BE;
+    font-size: 12px;
+}
+
+.clock-full-time {
+    margin-top: 8px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-label {
+    margin-top: 8px;
+    color: #D6B77A;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+
+    .mountain-clock {
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .mountain-clock-toggle {
+        padding: 11px 14px;
+        gap: 9px;
+    }
+
+    .mountain-clock-panel {
+        width: 250px;
+    }
+}
